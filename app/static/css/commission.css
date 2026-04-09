@@ -1,0 +1,707 @@
+form {
+    display: grid;
+    gap: 42px;
+}
+
+.grid {
+    display: grid;
+    gap: 22px 32px;
+    grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+    .grid.twoCol { grid-template-columns: 1fr 1fr; }
+}
+
+label,
+.label { 
+    display: block; 
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 6px; 
+    color: var(--text-1);
+}
+
+.hint { 
+    font-size: .9rem; 
+    color: var(--text-2);
+    margin-top: 6px;
+}
+
+.required::after { 
+    content: " *"; 
+    color: var(--accent); 
+}
+
+.readonly {
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.readonly:focus,
+.readonly:active {
+  outline: none;
+  box-shadow: none;
+}
+
+.formCard {
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  padding: clamp(16px, calc(4vw + 10px), 100px);
+  margin: 0 auto 60px auto;
+  max-width: 860px;
+}
+
+.formCard h1 { 
+    margin: 0 0 18px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-1);
+}
+
+.subsection {
+    padding-bottom: 0;
+}
+
+.formQuestion {
+    margin-top: 32px;
+    margin-bottom: 6px;
+}
+
+.formQuestion p {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+input[type="file"],
+select,
+textarea,
+.fakeInput{
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+  outline: none;
+  transition: box-shadow .15s ease, border-color .15s ease, background .15s ease;
+  font: inherit;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+input[type="date"] {
+  -webkit-appearance: none;
+  color: rgb(0, 0, 0);
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 15px;
+
+  padding: 6px 2px;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.checkboxRow span {
+  font-size: 1rem;
+  color: var(--text-2);
+  transform: translateY(0.05em);
+}
+
+textarea { min-height: 120px; resize: vertical; }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(216,152,3,.15);
+  background: #fff;
+}
+
+.fieldset {
+  border: 1px dashed #ececec;
+  border-radius: 12px;
+  padding: 16px;
+  background: #fcfcfc;
+}
+
+
+.inline {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+
+.fileUpload {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0;
+}
+
+.uploadLabel {
+  cursor: pointer;
+  margin-bottom: 0;
+  font-weight: 400;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+input[type="file"] {
+  display: none;
+}
+
+.allPhotos {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+#submission_container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.previewImage {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.previewImage.static {
+  cursor: default;
+}
+
+.submissionPhoto {
+  position: relative;
+  width: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.previewImage:hover {
+  transform: translateY(-2px);
+}
+
+.previewImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.submissionPhoto:hover {
+  transform: translateY(-2px);
+}
+
+.submissionPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chosenReference {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  right: 6px;
+
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+
+  font-size: 0.58em;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+
+  padding: 3px 7px;
+}
+
+.removeBtn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: background 0.15s ease, transform 0.15s ease;
+  padding: 0;
+  line-height: 1;
+  z-index: 100;
+}
+
+.removeBtn.big {
+  top: 20px;
+  right: 20px;
+  width: 30px;
+  height: 30px;
+  font-size: 1.7rem;
+  padding-bottom: 3px;
+  padding-left: 1px;
+}
+
+.removeBtn:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.05);
+}
+
+.submitButton {
+  display: block;
+  margin: 1rem auto 0;
+  width: 160px;
+  height: 21px;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.submitButton.progress {
+  display: flex !important;
+  gap: 10px;
+}
+
+.progressLabel {
+  padding: 5px;
+}
+
+.referencePhotos {
+    margin-bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+.errorMsgContainer {
+    font-size: 0.9rem;
+    color: #c91a1a;
+    margin-top: 8px;
+    padding: 0;
+}
+
+.errorMsgContainer p {
+    margin-bottom: 4px;
+}
+
+.photoContainer {
+    margin: 24px 0;
+}
+
+.photoContainer.empty {
+    margin-bottom: 0;
+}
+
+.downloadButton {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  box-sizing: border-box;
+}
+
+.actionContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  margin-top: 15px;
+}
+
+
+.uploadActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.uploadActions > * {
+  flex: 1 1 220px;;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.deleteActions {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+
+.deleteActions > a {
+  flex: 1;
+  text-align: center;
+  padding: 12px 0;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+}
+
+.submissionContainer {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.submissionEmpty {
+  margin: 0;
+  text-align: center;
+  padding: 0 10%;
+  box-sizing: border-box;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+
+  pointer-events: none;
+  user-select: none;
+
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.testimonialContainer {
+  margin-top: 60px;
+}
+
+@media (max-width: 914px) {
+  .submissionContainer {
+    gap: 50px;
+  }
+
+  .testimonialContainer {
+    margin-top: 30px;
+  }
+}
+
+.actionPanel {
+  padding: 22px;
+  border-radius: 18px;
+
+  /* look */
+  background: rgb(250, 250, 250);
+  border: 1px solid rgb(229, 229, 229);
+
+  flex: 1 1 300px;
+  gap: 15px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(8px);
+}
+
+.actionPanel .separate{
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.actionPanel .divider {
+  background-color: rgb(229, 229, 229);
+  width: 100%;
+  height: 1px;
+  margin: 10px auto;
+}
+
+.paymentLink input {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    border: 1px solid #e5e5e5;
+    background-color: #fafafa;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    width: 100%;
+    color: var(--text-2);
+}
+
+.priceInput {
+  border-left: none !important;
+  border-radius: 0 10px 10px 0 !important;
+  padding-left: 3px !important;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-size: 1.5rem !important;
+  font-weight: 500 !important;
+  line-height: 2rem !important;
+  letter-spacing: 0.02em !important;
+
+  color: var(--text-1) !important;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.priceInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(216,152,3,.15);
+  background: #fff;
+  clip-path: inset(-15px -15px -15px 0);
+}
+
+.prefix {
+  border-right: none !important;
+  border-radius: 10px 0 0 10px !important;
+  margin: 0;
+  width: fit-content;
+  padding-right: 0;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 2rem;
+  letter-spacing: 0.02em;
+
+  color: var(--text-1);
+}
+
+.fakeHover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(216,152,3,.15);
+  background: #fff;
+  clip-path: inset(-15px 0 -15px -15px);
+}
+
+.payment-status {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  margin: 0;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* space for the tick you’ll add */
+
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+
+  user-select: none;
+}
+
+.payment-status.settled {
+  color: #1f7a3f;
+  background-color: #e9f7ef;
+  border: 1px solid #bfe8cf;
+}
+
+.payment-status.pending {
+  color: #7a481f;
+  background-color: #f7f1e9;
+  border: 1px solid #e8d4bf;
+}
+
+.payment-card {
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.payment-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #fafafa;
+  border-bottom: 1px solid #e6e6e6;
+  overflow: hidden;
+}
+
+.payment-card-label {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.payment-card-header > div:first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.payment-card-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  color: #555;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.payment-card-amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+.payment-card-body {
+  padding: 4px 20px 12px;
+  container-type: inline-size;
+}
+
+.payment-card-field {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.payment-card-field:last-child {
+  border-bottom: none;
+}
+
+.payment-card-field-label {
+  flex: 0 0 60px;
+  font-size: clamp(0.65rem, 3.5cqi, 0.8rem);
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.payment-card-field-value {
+  font-size: clamp(0.65rem, 5cqi, 0.9rem);
+  color: var(--text-1);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.payment-card-field--address {
+  align-items: flex-start;
+}
+
+.payment-card-address {
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.6;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+.siteAlert {
+  background: rgb(255, 234, 193);
+  padding: 30px;
+  border-radius: 15px;
+  margin: 0 auto 60px;
+  max-width: 860px;
+  text-align: center;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.siteAlert p {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.siteAlert h3 {
+  margin: 0 0 10px;
+}
+
+.whatToExpect ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.whatToExpect li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: 0.7rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.whatToExpect li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.dropdown .heading{
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.dropdown .heading h1 {
+  margin-bottom: 0;
+}
+
+.dropdown .heading svg {
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+  transform: rotate(180deg);
+}
+
+.dropdown.collapse .whatToExpect {
+  display: none;
+}
+
+.dropdown.collapse .heading {
+  margin: 0;
+}
+
+.dropdown.collapse .heading svg {
+  transform: rotate(90deg);
+}

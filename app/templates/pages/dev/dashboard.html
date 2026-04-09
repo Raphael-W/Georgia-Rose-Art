@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Developer Dashboard{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/devices.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header class="pageHeader">
+    <h1 class="smartHeader">Dashboard</h1>
+    <p class="muted">Internal tools and developer access</p>
+  </header>
+
+  <div class="devDash-grid">
+
+    {# ── Devices ── #}
+    <a class="devToolRow deviceCard devDash-tile" href="/dev/devices">
+      <img src="/static/icons/device.svg" class="devDash-icon">
+      <div class="devDash-text-content">
+        <span class="devDash-title">Registered Devices</span>
+        <span class="muted small">View and manage all registered devices</span>
+      </div>
+    </a>
+
+    {# ── Logs ── #}
+    <a class="devToolRow deviceCard devDash-tile" href="/dev/logs">
+      <img src="/static/icons/error.svg" class="devDash-icon">
+      <div class="devDash-text-content">
+        <span class="devDash-title">System Logs</span>
+        <span class="muted small">Browse recent system activity and events</span>
+      </div>
+    </a>
+
+    {# ── Settings ── #}
+    <a class="devToolRow deviceCard devDash-tile" href="/dev/settings">
+      <img src="/static/icons/settings.svg" class="devDash-icon">
+      <div class="devDash-text-content">
+        <span class="devDash-title">Settings</span>
+        <span class="muted small">Manage keys and admin access</span>
+      </div>
+    </a>
+
+  </div>
+{% endblock %}
+
+{% block scripts %}{% endblock %}

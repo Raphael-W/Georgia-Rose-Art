@@ -1,0 +1,83 @@
+.centeredContent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 700px;
+  margin-bottom: 180px;
+}
+
+.svgCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent); /* Circle background */
+  border-radius: 50%;
+  width: 5rem;   /* Circle size */
+  height: 5rem;
+  margin-bottom: 30px;
+}
+
+.svgIcon {
+  width: 3rem; /* Icon size */
+  height: auto;
+  filter: brightness(0) invert(1); /* Forces icon to appear white */
+}
+
+
+.cardTitle {
+  font-size: clamp(1.8rem, calc(1rem + 2vw), 4rem);
+  color: var(--accent);
+  display: flex;
+  align-items: center;   /* vertical center */
+  justify-content: center;
+  margin-bottom: 20px;
+  margin-top: 0;
+}
+
+.cardSub {
+  margin: 0;
+  font-size: clamp(1rem, calc(1rem + 0.5vw), 1.5rem);
+  color: var(--muted);
+  display: flex;
+  align-items: center;   /* vertical center */
+  justify-content: center;
+}
+
+.cardTitle, .cardSub {
+  text-align: center;
+  padding: 0px 20px 0px
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    padding: 10vw;
+    margin: 0 auto 60px auto;
+    max-width: 860px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  font-weight: 500;
+  text-align: center;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+  margin-top: 30px;
+}
+
+.btn:hover {
+  background: var(--accent2);
+}

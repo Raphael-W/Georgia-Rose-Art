@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Request a Paw-trait{% endblock %}
+{% block description %}A paw‑trait is a pencil portrait of your pet. It's a great gift for a loved one and a way to display your appreciation for them.{% endblock %}
+{% block og_url %}https://georgiarose.art/request{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/commission.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/gallery.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header class="page-hero">
+    <h1 class="page-hero-headline">Commission your<br><em>paw&#8209;trait</em></h1>
+    <p class="page-hero-sub">Fill out the form below and I will be in touch to confirm details and get started.</p>
+  </header>
+
+  {% if alert and alert.show and alert.message %}
+      <div class="siteAlert">
+          <h3>{{ alert.title if alert.title else 'Notice'}}</h3>
+          <p>{{ alert.message | replace('\n', '<br>') | safe }}</p>
+      </div>
+  {% endif %}
+
+  <section class="formCard" style="padding-top: 40px; padding-bottom: 40px;">
+      <div class="subsection dropdown" id="expect-dropdown">
+          <a class="heading">
+              <h1>Finer Details</h1>
+              <svg viewBox="-3.6 -3.6 31.20 31.20" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"/><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/><g id="SVGRepo_iconCarrier"> <g clip-path="url(#clip0_429_11156)"> <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M15 13L12 10L9 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/> </g> <defs> <clipPath id="clip0_429_11156"> <rect width="24" height="24" fill="white"/> </clipPath> </defs> </g></svg>
+          </a>
+          <div class="whatToExpect">
+              <ul>
+            <li>Paw-traits cost £{{ (commission_price / 100) | round | int }} (plus a £{{ "%.2f"|format(shipping_cost / 100) }} delivery fee)</li>
+            <li>Hand-drawn in graphite on A4 card (21cm x 29.7cm)</li>
+            <li>It doesn't come framed, paw-traits are packaged in recycled material</li>
+            <li>Each drawing features the face and upper chest (unless otherwise requested)</li>
+            <li>After your request, I'll get in touch to confirm details and payment for the paw-trait</li>
+            <li>When ordering multiple paw-traits, each additional one comes with £10 off</li>
+            <li>For custom requests (A3 size, multiple pets, quick completion, or anything different), please <a href="/contact" class="link">contact</a> me first</li>
+            <li>Paw-traits will only be sent once payment has been received</li>
+          </ul>
+          </div>
+      </div>
+  </section>
+
+  <section class="formCard" aria-labelledby="formTitle">
+    <form enctype="multipart/form-data" id="commission_form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+    {% include 'pages/commissions/partials/client_fields.html' %}
+
+    {% include 'pages/commissions/partials/pawtrait.html' %}
+
+      <div>
+        <label for="{{ 'details' if not readonly }}">Notes</label>
+        <textarea id="details" name="details" placeholder="Add anything else that comes to mind..."></textarea>
+      </div>
+
+      <div style="text-align: center;">
+          <a id="submit_form" class="filled submitButton" tabindex="0" data-enter-activates="true">Submit Request</a>
+          <div class="errorMsgContainer" id="submit_error_container" style="text-align: center;"></div>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ static_url('js/commission_form.js') }}" readonly="False" data_present="False"></script>
+  {% include 'pages/commissions/scripts/enter_key_activate.html' %}
+{% endblock %}

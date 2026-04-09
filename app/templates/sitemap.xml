@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+<url>
+  <loc>https://georgiarose.art/</loc>
+</url>
+<url>
+  <loc>https://georgiarose.art/request</loc>
+</url>
+<url>
+  <loc>https://georgiarose.art/contact</loc>
+</url>
+<url>
+  <loc>https://georgiarose.art/guide/reference-photo</loc>
+</url>
+
+{% for image in images %}
+  <url>
+    <loc>https://georgiarose.art/image/{{ image.id }}?mode=pretty</loc>
+    <image:image>
+      <image:loc>https://georgiarose.art/image/{{ image.id }}</image:loc>
+    </image:image>
+  </url>
+{% endfor %}
+</urlset>

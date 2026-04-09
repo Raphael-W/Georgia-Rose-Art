@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Error{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/commission.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header class="pageHeader">
+    <h1 class="smartHeader">
+        {% if code == 404 %}
+        That page can't be found :(
+        {% elif code == 403 %}
+        Sorry, you're not a developer!
+        {% else %}
+        An error has occurred :(
+        {% endif %}
+    </h1>
+    {% if code == 404 %}
+      <p style="font-size: 1.3rem;">This page might have been moved or renamed</p>
+    {% elif code == 403 %}
+        <p style="font-size: 1.3rem;">This page is just for developers - but it's okay! There's just nerdy, boring stuff here</p>
+    {% else %}
+      <p style="font-size: 1.3rem;">Sorry about that, we'll look into it!</p>
+      <p style="font-size: 1.3rem;">If this issue persists, contact me at <a class="link" href="mailto:contact@raphaelwreford.com">contact@raphaelwreford.com</a></p>
+    {% endif %}
+    <a href="/" class="filled" style="margin-top: 20px;">Let's go home</a>
+  </header>
+{% endblock %}

@@ -1,0 +1,36 @@
+    <div class="subsection">
+      <h1>{{ 'A bit about you...' if not admin else 'Client Data' }}</h1>
+      <div class="grid twoCol">
+      <div>
+        <label for="{{ 'first_name' if not readonly }}" class="{{ 'required' if not readonly }}">First Name</label>
+        <input class="{{ 'readonly' if readonly }}" type="text" id="first_name" name="first_name"
+               {{ 'autocomplete="given-name"' if not admin else 'autocomplete="off" autocorrect="off" spellcheck="false"' }} {{'tabindex=-1' if readonly}} {% if data %}value="{{ data.first_name }}"{% endif %} {{ 'readonly' if readonly }}/>
+      </div>
+      <div>
+        <label for="{{ 'last_name' if not readonly }}" class="{{ 'required' if not (admin or readonly) }}">Last Name</label>
+        <input class="{{ 'readonly' if readonly }}" type="text" id="last_name" name="last_name" {{ 'autocomplete="family-name"' if not admin else 'autocomplete="off" autocorrect="off" spellcheck="false"' }} {{'tabindex=-1' if readonly}} {% if data %}value="{{ data.last_name }}"{% endif %} {{ 'readonly' if readonly }}/>
+      </div>
+      <div>
+          <label for="{{ 'email' if not readonly }}" class="{{ 'required' if not (admin or readonly) else '' }}">Email</label>
+           <div class="{{ 'copyInput' if data and readonly and data.email}}">
+              <input class="{{ 'readonly' if readonly }}" type="email" id="email" name="email" {{ 'autocomplete="email"' if not admin else 'autocomplete="off" autocorrect="off" spellcheck="false"' }} {{'tabindex=-1' if readonly}} {% if data %}value="{{ data.email }}"{% endif %} {{ 'readonly' if readonly }} {{ 'required' if not admin }} />
+              {% if data and readonly and data.email %}
+               <a class="inside-button">
+                  <img src="/static/icons/copy.svg">
+               </a>
+              {% endif %}
+           </div>
+      </div>
+      <div>
+          <label for="{{ 'phone' if not readonly }}" class="{{ 'required' if not (admin or readonly) else '' }}">Phone</label>
+           <div class="{{ 'copyInput' if data and readonly and data.email}}">
+              <input class="{{ 'readonly' if readonly }}" type="tel" id="phone" name="phone" autocomplete="tel" {{'tabindex=-1' if readonly}} {% if data %}value="{{ data.phone }}"{% endif %} {{ 'readonly' if readonly }} {{ 'required' if not admin }} />
+              {% if data and readonly and data.phone %}
+               <a class="inside-button" id="copyButton">
+                  <img src="/static/icons/copy.svg">
+               </a>
+              {% endif %}
+           </div>
+      </div>
+      </div>
+    </div>

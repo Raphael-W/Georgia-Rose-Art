@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout</title>
+
+  <link rel="stylesheet" href="{{ static_url('css/style.css') }}">
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    const stripe = Stripe("{{ stripe_public_api_key }}");
+
+    initialize();
+
+    // Create a Checkout Session
+    async function initialize() {
+      const fetchClientSecret = async () => {
+        const response = await fetch("/api/stripe/create-checkout-session/{{ commission_id }}", {
+          method: "POST",
+          headers:{'X-CSRFToken': "{{ csrf_token() }}"},
+        });
+        const { clientSecret } = await response.json();
+        return clientSecret;
+      };
+
+      const checkout = await stripe.initEmbeddedCheckout({
+        fetchClientSecret,
+      });
+
+      // Mount Checkout
+      checkout.mount('#checkout');
+    }
+  </script>
+
+  {% include 'partials/favicon.html' %}
+
+</head>
+<body>
+
+<div id="checkout" style="margin: 40px 0;">
+
+</div>
+
+</body>
+</html>

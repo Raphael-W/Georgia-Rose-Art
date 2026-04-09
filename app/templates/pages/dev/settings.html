@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Developer Settings{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/devices.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/commission.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header class="pageHeader">
+    <h1 class="smartHeader">Settings</h1>
+  <a class="link backLink" href="/dev/dashboard" style="display: block; margin-bottom: 30px;">Back to Dashboard</a>
+  </header>
+
+    <div class="deviceCard deviceCardWide">
+    <h2 class="deviceCardTitle">Actions</h2>
+    <div class="autoAdapt">
+      <a id="toggle-accept-new-devices" class="hollow">{{ 'Block New Devices From Registering' if accept_new_devices else 'Allow New Devices To Register' }}</a>
+      <a href="/dev/settings/regenerate-secret-key/" class="filled danger">Generate New Secret Key</a>
+      <a href="/dev/settings/regenerate-registration-key/" class="filled danger">Generate New Registration Key</a>
+    </div>
+  </div>
+
+{% endblock %}
+
+{% block scripts %}
+    <script>
+    const toggleAcceptNewDevicesBtn = document.getElementById('toggle-accept-new-devices');
+    toggleAcceptNewDevicesBtn.addEventListener("click", event => {
+      fetch("/api/toggle-accept-new-devices", {
+            method: "POST",
+            headers:{'X-CSRFToken': "{{ csrf_token() }}"},
+            credentials:'same-origin'
+      })
+      .then(async res => {
+        if (!res.ok) throw new Error("Request failed");
+        return res.json();
+      })
+      .then(data => {
+          let accepting = data.accepting;
+          if (accepting) {
+            toggleAcceptNewDevicesBtn.innerText = "Block New Devices From Registering";
+          }
+          else {
+            toggleAcceptNewDevicesBtn.innerText = "Allow New Devices To Register";
+          }
+      })
+      .catch(err => {
+        console.error("Error:", err);
+      });
+    });
+    </script>
+{% endblock %}

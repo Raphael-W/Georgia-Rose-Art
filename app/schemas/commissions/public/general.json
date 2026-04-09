@@ -1,0 +1,61 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "first_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "last_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "email": {
+            "type": "string",
+            "format": "email",
+            "minLength": 1,
+            "maxLength": 250
+        },
+        "phone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "pet_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "pet_type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "reference_count":
+        {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 20
+        },
+        "details": {
+            "type": "string",
+            "maxLength": 10000
+        },
+        "price": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "other_paid": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "payment_note": {
+            "type": "string",
+            "maxLength": 10000
+        }
+    },
+
+    "required": ["first_name", "last_name", "email", "phone", "pet_name", "pet_type","reference_count", "details"]
+}

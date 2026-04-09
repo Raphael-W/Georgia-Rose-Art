@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Registration Successful{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/commission.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header id="main" class="pageHeader" style="visibility: hidden;">
+    <h1 id="title" class="smartHeader">Registration Unsuccessful</h1>
+    <p id="subtitle" style="font-size: 1.3rem;">There was a problem registering your device (most likely a server issue)</p>
+    <a id="redirectButton" href="/" class="filled" style="margin-top: 20px;">Let's go home</a>
+  </header>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (async function handleRegistration() {
+        const params = new URLSearchParams(window.location.search);
+        const ok = params.get('ok');
+
+        if (ok === null) {
+            const registration_key = window.location.pathname.split('/')[2]
+            let device_id = localStorage.getItem('deviceID');
+
+            try {
+              const response = await fetch('/api/device/register', {
+                method: 'POST',
+                headers: { 'Content-Type':'application/json',
+                            'X-CSRFToken': "{{ csrf_token() }}"},
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    registration_key: registration_key,
+                    device_id: device_id
+                })
+              });
+
+              if (!response.ok) {
+                if (response.status === 403) {
+                  document.getElementById("subtitle").textContent = "Device registration has been disabled";
+                }
+                throw new Error(`HTTP ${response.status}`);
+              }
+
+                const data = await response.json();
+                if (!device_id && data.device_id) {
+                    localStorage.setItem('deviceID', data.device_id);
+                }
+                window.location.href = `${window.location.pathname}?ok=${response.ok}`;
+
+            }
+            catch (e) {
+                console.error('Registration failed:', e);
+                document.getElementById("main").style.visibility = "visible";
+            }
+        }
+
+        else {
+            if (ok === "true") {
+                document.getElementById("title").textContent = "Registration Successful"
+                document.getElementById("subtitle").textContent = "Your device has been registered, meaning you can now access your commissions"
+                document.getElementById("redirectButton").href = "/admin/dashboard";
+                document.getElementById("redirectButton").textContent = "View your commissions";
+            }
+
+            document.getElementById("main").style.visibility = "visible";
+        }
+
+    })();
+</script>
+{% endblock %}

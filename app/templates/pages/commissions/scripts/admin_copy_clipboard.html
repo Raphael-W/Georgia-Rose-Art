@@ -1,0 +1,27 @@
+  <script>
+    const allInputs = document.getElementsByClassName("copyInput");
+    Array.from(allInputs).forEach(el => {
+        const btn = el.querySelector("a");
+        const input = el.querySelector("input");
+
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(input.value);
+            btn.classList.add("copied");
+
+            setTimeout(() => btn.classList.remove("copied"), 500);
+          } catch (err) {
+                input.focus();
+                input.select();
+
+                const ok = document.execCommand("copy");
+                if (!ok) throw new Error("Copy failed");
+
+                input.blur();
+
+                btn.classList.add("copied");
+                setTimeout(() => btn.classList.remove("copied"), 500);
+          }
+        });
+    });
+    </script>

@@ -1,0 +1,77 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "first_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "last_name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+        },
+        "email": {
+            "type": "string",
+            "format": "email",
+            "minLength": 0,
+            "maxLength": 250
+        },
+        "phone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+        },
+        "pet_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "pet_type": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+        },
+        "reference_count":
+        {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20
+        },
+        "details": {
+            "type": "string",
+            "maxLength": 10000
+        },
+        "price": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "shipping_cost": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "other_paid": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "payment_note": {
+            "type": "string",
+            "maxLength": 10000
+        },
+        "selected_reference": {
+            "type": "string"
+        },
+        "testimonial_first_name": {
+            "type": "string"
+        },
+        "testimonial_last_name": {
+            "type": "string"
+        },
+        "testimonial": {
+            "type": "string"
+        }
+    },
+
+    "required": ["first_name", "last_name", "email", "phone", "pet_name", "pet_type","reference_count", "details", "price", "shipping_cost", "other_paid", "payment_note", "testimonial_first_name","testimonial_last_name","testimonial"]
+}

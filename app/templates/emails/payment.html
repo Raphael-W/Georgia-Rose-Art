@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <style>
+    :root {
+      color-scheme: light;
+      supported-color-schemes: light;
+    }
+  </style>
+</head>
+
+<body style="margin:0; padding:0; background-color:#F3F3F3; font-family:Arial, sans-serif;">
+
+  <!-- Outer wrapper -->
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F3F3F3"
+         style="background-color:#F3F3F3; padding:40px 0;">
+    <tr>
+      <td align="center">
+
+        <!-- Card -->
+        <table width="600" cellpadding="0" cellspacing="0" border="0"
+               style="max-width:600px; background-color:#FFFFFF; border-radius:16px; overflow:hidden;">
+
+          <!-- Title -->
+          <tr>
+            <td style="padding:30px 30px 10px 30px; text-align:center; background-color:#FFFFFF;">
+              <h1 style="margin:0; font-size:24px; color:#222222; font-weight:700; line-height:1.3;">
+                Payment received from {{ full_name }}
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Subtitle -->
+          <tr>
+            <td style="padding:0 30px 20px 30px; text-align:center; background-color:#FFFFFF;">
+              <p style="margin:0; font-size:15px; color:#555555; line-height:1.5;">
+                The payment has been successfully processed for this commission, and a shipping label has been created.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Amount breakdown -->
+          <tr>
+            <td style="padding:0 30px 30px 30px;">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                     style="background-color:#F9F9F9; border-radius:10px; overflow:hidden;">
+                <tr>
+                  <td style="padding:16px 20px; border-bottom:1px solid #EEEEEE;">
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-size:14px; color:#555555;">Paw-trait</td>
+                        <td align="right" style="font-size:14px; color:#222222; font-weight:600;">£{{ "{:.2f}".format(base_amount / 100) }}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:16px 20px; border-bottom:1px solid #EEEEEE;">
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-size:14px; color:#555555;">Shipping</td>
+                        <td align="right" style="font-size:14px; color:#222222; font-weight:600;">£{{ "{:.2f}".format(shipping_cost / 100) }}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:16px 20px;">
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-size:15px; color:#222222; font-weight:700;">Total</td>
+                        <td align="right" style="font-size:15px; color:#222222; font-weight:700;">£{{ "{:.2f}".format((base_amount + shipping_cost) / 100) }}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Buttons -->
+          <tr>
+            <td style="padding:0 30px 16px 30px; text-align:center; background-color:#FFFFFF;">
+              <a href="https://business.parcel.royalmail.com/orders/"
+                 style="display:inline-block; background-color:#d89803; color:#FFFFFF;
+                        padding:14px 26px; border-radius:8px; text-decoration:none;
+                        font-size:15px; font-weight:600; width:100%; box-sizing:border-box;">
+                Manage Shipping Label
+              </a>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 30px 16px 30px; text-align:center; background-color:#FFFFFF;">
+              <a href="{{ commission_view_url }}"
+                 style="display:inline-block; background-color:#FFFFFF; color:#d89803;
+                        padding:14px 26px; border-radius:8px; text-decoration:none;
+                        font-size:15px; font-weight:600; width:100%; box-sizing:border-box;
+                        border:2px solid #d89803;">
+                View Commission
+              </a>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:0 30px 40px 30px; text-align:center; background-color:#FFFFFF;">
+              <a href="{{ stripe_payment_url }}"
+                 style="display:inline-block; background-color:#FFFFFF; color:#555555;
+                        padding:14px 26px; border-radius:8px; text-decoration:none;
+                        font-size:15px; font-weight:600; width:100%; box-sizing:border-box;
+                        border:2px solid #CCCCCC;">
+                View Stripe Payment
+              </a>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

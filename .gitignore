@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+
+# AI
+/.claude/
+
+# Virtual env
+venv/
+.env/
+*.env
+
+#App Specific
+/design/
+/instance/
+README.github.md
+
+# Environment
+.flaskenv
+
+# Gunicorn / sockets
+*.sock
+wsgi.py
+
+# IDE
+.idea/
+
+# Byte-compiled
+*.pyo
+
+# Cache
+.cache/
+
+# OS files
+.DS_Store
+._*
+
+# Other
+*.ignore

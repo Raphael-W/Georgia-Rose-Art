@@ -1,0 +1,27 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "full_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+        },
+        "email": {
+            "type": "string",
+            "format": "email",
+            "minLength": 1,
+            "maxLength": 250
+        },
+        "subject": {
+            "type": "string",
+            "maxLength": 100
+        },
+        "message": {
+            "type": "string",
+            "maxLength": 10000
+        }
+    },
+
+    "required": ["full_name", "email", "subject","message"]
+}

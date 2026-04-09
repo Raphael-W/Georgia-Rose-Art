@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Commissions{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header class="pageHeader">
+      <h1 class="smartHeader">Commissions</h1>
+  </header>
+  <div class="actionBar center-if-small" style="margin-bottom: 20px; width: 100%;">
+      <a class="hollow" href="/admin/commission/create">Create Commission</a>
+  </div>
+  <h3 class="subheading">To Complete ({{ to_complete_commissions | list | length }})</h3>
+  <div class="commissionList">
+      {% if (to_complete_commissions | list | length == 0) %}
+          <div style="text-align: center">
+              <p style="color: #ababab">No commissions to complete</p>
+          </div>
+      {% else %}
+          {% for commission in to_complete_commissions %}
+              <a href="/admin/commission/view/{{commission.id}}" class="cmCard">
+                  <div class="cmInfo">
+                      <div class="commissionInner">
+                          <h4 class="cmName">{{commission.first_name}} {{commission.last_name}}</h4>
+                          {% if commission.paid_for %}
+                              <span class="tag green">Paid</span>
+                          {% else %}
+                              <span class="tag orange">Unpaid</span>
+                          {% endif %}
+
+                          {% if commission.new %}
+                              <span class="tag orange">New</span>
+                          {% endif %}
+
+                      </div>
+                      <div class="cmRow">
+                      <img class="cmIcon" src="/static/icons/paw.svg" alt="">
+                      <p class="cmText">{{commission.pet_name}}</p>
+                      </div>
+
+                      <div class="cmRow">
+                          <img class="cmIcon" src="/static/icons/clock.svg" alt="">
+                          <span class="cmText">{{commission.request_date}}</span>
+                      </div>
+                  </div>
+                  <div class="cmPhoto">
+                      {% if commission.selected_reference %}
+                          <img src="/admin/image/{{commission.selected_reference}}?mode=thumb" alt="">
+                      {% elif commission.reference_photo %}
+                          <img src="/admin/image/{{commission.reference_photo}}?mode=thumb" alt="">
+                      {% else %}
+                          <div class="emptyImage">No Reference Image</div>
+                      {% endif %}
+                  </div>
+              </a>
+          {% endfor %}
+      {% endif %}
+  </div>
+
+  <div class="spacer"></div>
+  <h3 class="subheading">Completed Commissions ({{ completed_commissions | list | length }}){{ ' - '~hidden_count~' hidden' if hidden_count > 0}}</h3>
+  <div class="commissionList">
+      {% if completed_commissions | list | length == 0 %}
+          <div style="text-align: center">
+              <p style="color: #ababab">No completed commissions</p>
+          </div>
+      {% else %}
+          {% for commission in completed_commissions %}
+              <a href="/admin/commission/view/{{commission.id}}" class="cmCard">
+                  <div class="cmInfo">
+                      <div class="commissionInner">
+                          <h4 class="cmName">{{commission.first_name}} {{commission.last_name}}</h4>
+                          {% if not commission.paid_for %}
+                              <span class="tag red">Unpaid</span>
+                          {% endif %}
+
+                          {% if commission.hide %}
+                              <span class="tag orange">Hidden</span>
+                          {% endif %}
+                      </div>
+
+                      <div class="cmRow">
+                          <img class="cmIcon" src="/static/icons/paw.svg" alt="">
+                          <p class="cmText">{{commission.pet_name}}</p>
+                      </div>
+
+                      <div class="cmRow">
+                          <img class="cmIcon" src="/static/icons/tick-circle.svg" alt="">
+                          <span class="cmText">{{commission.pretty_submission}}</span>
+                      </div>
+
+                  </div>
+                  <div class="cmPhoto">
+                      {% if commission.submission_photo %}
+                          <img src="/admin/image/{{commission.submission_photo}}?mode=thumb" alt="">
+                      {% else %}
+                          <div class="emptyImage">No Submission Uploaded</div>
+                      {% endif %}
+                  </div>
+              </a>
+          {% endfor %}
+      {% endif %}
+  </div>
+{% endblock %}

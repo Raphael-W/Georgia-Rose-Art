@@ -1,0 +1,138 @@
+/* ===========================
+   home.css — Homepage styles
+   =========================== */
+
+/* ------ Hero ------ */
+
+.hero {
+  text-align: center;
+  padding: 50px 20px min(10vw, 100px);
+  position: relative;
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3rem, 8vw, 5.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+  margin: 0 0 28px;
+  font-weight: 700;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-2);
+  max-width: 460px;
+  margin: 0 auto 40px;
+  line-height: 1.75;
+}
+
+.hero-cta {
+  font-size: 1rem;
+  padding: 14px 36px;
+  border-radius: 100px !important;
+  letter-spacing: 0.02em;
+}
+
+.hero-scroll-hint {
+  display: block;
+  width: fit-content;
+  margin: 52px auto 0;
+  font-size: 0.8rem;
+  color: var(--text-2);
+  opacity: 0.5;
+  letter-spacing: 0.08em;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  position: relative;
+  transition: opacity 0.2s;
+}
+
+.hero-scroll-hint::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.hero-scroll-hint:hover {
+  opacity: 0.75;
+  background: none;
+}
+
+.hero-scroll-hint:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ------ Testimonials override for home ------ */
+
+.testimonials-section {
+  margin: 0 0 64px;
+}
+
+.testimonial-inner {
+  position: relative;
+}
+
+/* ------ Gallery intro ------ */
+
+.gallery-intro {
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.gallery-intro-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0 0 10px;
+  padding-top: 3vw;
+}
+
+.gallery-intro-sub {
+  color: var(--text-2);
+  font-size: 0.92rem;
+  margin: 0;
+  letter-spacing: 0.01em;
+  padding: 0 5vw;
+}
+
+/* ------ Bottom CTA ------ */
+
+.bottom-cta {
+  text-align: center;
+  padding: 80px 20px 48px;
+}
+
+.bottom-cta-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-style: italic;
+  color: var(--text-1);
+  margin: 0 0 24px;
+  font-weight: 400;
+}

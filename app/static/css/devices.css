@@ -1,0 +1,529 @@
+.activity-bar {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.activity-line {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+}
+
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /*max-width: 100px;*/
+}
+
+/* GitHub-ish green scale */
+.level-0 { background: #eff1ed; } /* no activity */
+.level-1 { background: #c6e48b; }
+.level-2 { background: #7bc96f; }
+.level-3 { background: #239a3b; }
+.level-4 { background: #196127; }
+.level-5 { background: #0f3d1a; }
+.level-6 { background: #092a13; }
+
+/* Table wrapper "card" */
+.deviceTableWrap {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  padding: min(25px, 5vw);
+  overflow-x: auto;          /* responsive */
+}
+
+/* Base table */
+.deviceTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--text-1);
+  font-size: clamp(0.75rem, calc(1.6vw + 0.25rem), 0.95rem);
+}
+
+/* Header */
+.deviceTable thead th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-1);
+  padding: 14px 14px;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  position: sticky;          /* nice when table scrolls */
+  top: 0;
+  background: #fff;
+  z-index: 2;
+}
+
+/* Rows */
+.deviceTable tbody tr {
+  transition: background .15s ease, transform .15s ease;
+}
+
+.deviceTable tbody tr:hover {
+  background: rgba(216, 152, 3, 0.06); /* subtle accent tint */
+}
+
+/* Cells */
+.deviceTable td {
+  padding: 14px 14px;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  vertical-align: middle;
+  color: var(--text-2);
+}
+
+/* First/last row rounding */
+.deviceTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Make long text behave nicely */
+.deviceTable .truncate {
+  max-width: 320px;         /* tweak per column */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Muted secondary text */
+.deviceTable .muted {
+  color: var(--text-2);
+  opacity: .85;
+  font-weight: 500;
+}
+
+/* Pill badges (status / role / dev) */
+.deviceBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8em;
+  line-height: 1;
+  border: 1px solid rgba(0,0,0,.08);
+  background: #fff;
+}
+
+/* Variants */
+.deviceBadge.ok {
+  border-color: rgba(35,154,59,.25);
+  background: rgba(35,154,59,.08);
+  color: #0f3d1a;
+}
+
+.deviceBadge.warn {
+  border-color: rgba(216,152,3,.35);
+  background: rgba(216,152,3,.12);
+  color: #996b00; /* matches your accent2-ish */
+}
+
+.deviceBadge.bad {
+  border-color: rgba(213,52,52,.25);
+  background: rgba(213,52,52,.10);
+  color: #ad0404;
+}
+
+/* Keep the actions column tight */
+.deviceTable .col-actions {
+  white-space: nowrap;
+  width: 1%;
+}
+
+/* Mobile: hide less-important columns */
+@media (max-width: 720px) {
+  .deviceTable .hide-mobile-1 {
+    display: none;
+  }
+
+  .deviceTable thead th {
+    padding: 12px 12px;
+  }
+
+  .deviceTable td {
+    padding: 12px 12px;
+  }
+
+  .deviceTable .truncate {
+    max-width: 200px;
+  }
+}
+
+/* Mobile: hide less-important columns */
+@media (max-width: 450px) {
+  .deviceTable .hide-mobile-2 {
+    display: none;
+  }
+}
+
+.deviceView {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  padding: min(28px, 5vw);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Header */
+.deviceHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.deviceTitle {
+  margin: 0;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+/* Info grid */
+.deviceInfoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* Individual info item */
+.deviceInfoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.deviceInfoItem .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.deviceInfoItem .value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+/* Activity section */
+.deviceActivity {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Truncation helper */
+
+.deviceCell {
+  align-items: center;
+  gap: 10px;
+
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.deviceName {
+  font-weight: 500;
+}
+
+.deviceCellInner {
+  display: inline-flex;     /* inline so it behaves like text in a cell */
+  align-items: center;      /* ✅ vertically center name + tag */
+  gap: 10px;
+  min-width: 0;
+}
+
+/* "This device" / "You" tag */
+.deviceTag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+
+  background: rgba(216, 152, 3, 0.12); /* accent tint */
+  color: var(--accent2);
+
+  white-space: nowrap;
+}
+
+.deviceTag.red {
+    background: rgba(215, 3, 3, 0.12);
+    color: #b53939;
+}
+
+.deviceTag.blue {
+    background: rgba(3, 87, 215, 0.12);
+    color: #3966b5;
+}
+
+/* Mobile tweaks */
+@media (max-width: 600px) {
+    .deviceHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+.devicePage {
+    max-width: min(1200px, 90vw);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Hero */
+
+.deviceHero {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+    padding: min(28px, 5vw);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.deviceHeroTitle {
+    margin: 0;
+    font-size: clamp(1.1rem, 2.8vw, 1.6rem);
+    font-weight: 700;
+    color: var(--text-1);
+}
+
+.deviceHeroSub {
+    margin: 10px 0 0;
+    color: var(--text-2);
+    opacity: .85;
+    font-size: 0.95rem;
+}
+
+.deviceHeroRight {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* Grid */
+
+.deviceGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+}
+
+.deviceCardWide {
+    grid-column: 1 / -1;
+}
+
+/* Cards */
+
+.deviceCard {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+    padding: min(25px, 5vw);
+}
+
+.deviceCardTitle {
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-1);
+}
+
+/* Definition list facts */
+
+.deviceFacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, max-content));
+    gap: 16px 50px;
+    margin: 0;
+}
+
+.fact dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-2);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 6px;
+}
+
+.fact dd {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-1);
+}
+
+.fact dd.id{
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: var(--text-1)
+}
+
+/* Actions */
+
+.deviceActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Sections */
+
+.deviceSectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 10px;
+}
+
+.deviceSectionTitle {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-1);
+}
+
+/* Events list (simple rows) */
+
+.eventRow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .06);
+}
+
+.eventRow:last-child {
+    border-bottom: 0;
+}
+
+.eventAction {
+    font-weight: 700;
+    color: var(--text-1);
+}
+
+.eventMeta {
+    margin-top: 4px;
+    font-size: 0.9rem;
+}
+
+.eventTime {
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+/* Helpers */
+
+.muted {
+    color: var(--text-2);
+    opacity: .85;
+}
+
+.small {
+    font-size: 0.9rem;
+}
+
+.truncate {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+    .deviceGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .deviceHero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .deviceHeroRight {
+        justify-content: flex-start;
+    }
+}
+
+/* Keep time column tight */
+.deviceTable .col-time {
+  white-space: nowrap;
+  width: 1%;
+}
+
+/* Message column truncation */
+.deviceTable td.truncate {
+  max-width: 360px;
+}
+
+/* Mobile: hide message column */
+@media (max-width: 720px) {
+  .deviceTable .hide-mobile {
+    display: none;
+  }
+}
+
+.iconCircle {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--accent);
+    cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.iconCircle img {
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+
+  filter: brightness(0) invert(1);
+}
+
+.iconCircle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.nameEdit {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.key {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    color: var(--text-2) !important;
+    font-size: 0.85rem !important;
+}
+
+.deviceSubTitle {
+    font-size: 1rem;
+    margin: 0;
+}

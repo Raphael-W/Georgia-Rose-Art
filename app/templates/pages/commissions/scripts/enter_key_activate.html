@@ -1,0 +1,26 @@
+  <script>
+  document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const el = document.activeElement;
+
+    if (el && el.dataset.enterActivates === "true") {
+      e.preventDefault();
+      el.click();
+    }
+  }
+});
+</script>
+{% if (not admin) and (not data) %}
+<script>
+    const expectDropdown = document.getElementById('expect-dropdown');
+      const dropdownHeading = expectDropdown.querySelector('a');
+      dropdownHeading.addEventListener("click", event => {
+          if (expectDropdown.classList.contains('collapse')) {
+              expectDropdown.classList.remove('collapse')
+          }
+          else {
+              expectDropdown.classList.add('collapse')
+          }
+      });
+</script>
+{% endif %}

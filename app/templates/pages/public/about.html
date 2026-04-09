@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}About Me{% endblock %}
+{% block description %}Get to know me{% endblock %}
+{% block og_url %}https://georgiarose.art/about{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ static_url('css/about.css') }}">
+{% endblock %}
+
+{% block content %}
+<header class="page-hero">
+    <h1 class="smartHeader">About Me</h1>
+</header>
+
+<div class="about-layout">
+    <div class="about-photo-wrap">
+        <div class="about-carousel">
+            <img src="{{ static_url('images/georgia_drawing.webp') }}" alt="Georgia Rose" class="about-photo active">
+            <img src="{{ static_url('images/oscar-reference.webp') }}" alt="Oscar" class="about-photo">
+            <img src="{{ static_url('images/oscar-pawtrait.webp') }}" alt="Oscar's paw-trait" class="about-photo">
+            <button class="carousel-arrow carousel-prev" aria-label="Previous">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button class="carousel-arrow carousel-next" aria-label="Next">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="carousel-dots">
+                <button class="carousel-dot active" aria-label="Georgia"></button>
+                <button class="carousel-dot" aria-label="Oscar"></button>
+                <button class="carousel-dot" aria-label="Oscar's paw-trait"></button>
+            </div>
+        </div>
+        <span class="carousel-caption"></span>
+    </div>
+    <div class="about-body">
+        <p>
+            Hey, I'm Georgia, a self-taught artist with a lifelong love of arts and crafts.
+            Whether it's watercolour, embroidery, lino cut, or pencil — if I haven't tried it yet, I'm probably planning to!
+            Art has always been my way of giving — there's something so much more personal about a handmade piece than anything you could order online.
+            Outside of GCSE Art, my only formal training has been through local life drawing classes and the occasional workshop — and I think that's shaped the way I work.
+        </p>
+        <p>
+            Paw-traits started with Oscar — my dog, who I drew as a surprise gift for my Dad (the man who swore we'd never get a dog, and now sees him as the golden child).
+            It was such a success that I started offering them to friends and family as gifts, and that's honestly how it all started.
+            What began as a hobby has slowly grown into something I'm really proud of, and every paw‑trait I create gets the same care and attention as that very first one.
+        </p>
+        <div style="text-align: center">
+            <a class="filled" href="/request" role="button">Request a paw-trait</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const photos = document.querySelectorAll('.about-photo');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const caption = document.querySelector('.carousel-caption');
+    const captions = ['Finishing off a Paw-trait in Cambridge', 'Oscar', "Oscar's paw-trait"];
+    let current = 0;
+    let timer;
+
+    caption.textContent = captions[current];
+
+    function goTo(index) {
+        photos[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = index;
+        photos[current].classList.add('active');
+        dots[current].classList.add('active');
+        caption.textContent = captions[current];
+    }
+
+    function advance() {
+        goTo((current + 1) % photos.length);
+    }
+
+    function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(advance, 4000);
+    }
+
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => { goTo(i); resetTimer(); });
+    });
+
+    document.querySelector('.carousel-prev').addEventListener('click', () => {
+        goTo((current - 1 + photos.length) % photos.length);
+        resetTimer();
+    });
+
+    document.querySelector('.carousel-next').addEventListener('click', () => {
+        goTo((current + 1) % photos.length);
+        resetTimer();
+    });
+
+    timer = setInterval(advance, 4000);
+</script>
+{% endblock %}

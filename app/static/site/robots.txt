@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://georgiarose.art/sitemap.xml

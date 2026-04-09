@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Devices{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/devices.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/commission.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header class="pageHeader">
+      <h1 class="smartHeader">Registered Devices</h1>
+      <a class="link backLink" href="/dev/dashboard" style="display: block">Back to Dashboard</a>
+  </header>
+  <div class="commissionList" style="margin-top: 20px;">
+      {% if devices | list | length == 0 %}
+          <div style="text-align: center">
+              <p style="color: #ababab">No registered devices yet</p>
+          </div>
+      {% else %}
+          <div class="deviceTableWrap">
+            <table class="deviceTable">
+            <thead>
+            <tr>
+              <th>Device</th>
+              <th class="hide-mobile-1">Last Seen</th>
+              <th class="hide-mobile-2">Activity</th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          {% for device in devices %}
+              <tbody>
+                <tr>
+                  <td class="deviceCell">
+                      <div class="deviceCellInner">
+                        <span class="deviceName truncate">{{ device.label }}</span>
+                        {% if device.dev == True %}
+                          <span class="deviceTag blue">Developer</span>
+                        {% endif %}
+
+                        {% if device.block == True %}
+                          <span class="deviceTag red">Blocked</span>
+                        {% endif %}
+
+                        {% if loop.index == 1 %}
+                          <span class="deviceTag">This device</span>
+                        {% endif %}
+                      </div>
+                    </td>
+                  <td class="hide-mobile-1 muted">{{device.time_since_seen}}</td>
+                      <td class="hide-mobile-2">
+                          <div class="activity-bar">
+                            {% for lvl in device.activity %}
+                              <div class="activity-line level-{{ lvl }}"></div>
+                            {% endfor %}
+                          </div>
+                      </td>
+                  <td class="col-actions"><a class="hollow" href="/dev/device/view/{{ device.device_id }}">View</a></td>
+                </tr>
+              </tbody>
+          {% endfor %}
+          </table>
+          </div>
+      {% endif %}
+      <section class="deviceView" style="gap: 0;">
+        <header class="deviceHeader" style="padding: 10px 0;">
+          <h2 class="deviceSubTitle">Registration Link</h2>
+        </header>
+
+        <div class="copyInput">
+          <input type="text" readonly class="key" value="{{ registration_url }}"/>
+            <a class="inside-button">
+              <img src="/static/icons/copy.svg">
+            </a>
+        </div>
+      </section>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const allInputs = document.getElementsByClassName("copyInput");
+    Array.from(allInputs).forEach(el => {
+        const btn = el.querySelector("a");
+        const input = el.querySelector("input");
+
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(input.value);
+            btn.classList.add("copied");
+
+            setTimeout(() => btn.classList.remove("copied"), 500);
+          } catch (err) {
+                input.focus();
+                input.select();
+
+                const ok = document.execCommand("copy");
+                if (!ok) throw new Error("Copy failed");
+
+                input.blur();
+
+                btn.classList.add("copied");
+                setTimeout(() => btn.classList.remove("copied"), 500);
+          }
+        });
+    });
+</script>
+{% endblock %}

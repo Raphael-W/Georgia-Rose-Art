@@ -1,0 +1,132 @@
+/* ===========================
+   help.css — Help page styles
+   =========================== */
+
+.help-requirements {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: min(900px, 90vw);
+  margin: 0 auto 64px;
+}
+
+.help-req-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px 36px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 20px;
+  row-gap: 24px;
+}
+
+.help-req-icon {
+  grid-column: 1;
+  grid-row: 1;
+  width: 48px;
+  height: 48px;
+  background: var(--accent-light);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent2);
+}
+
+.help-req-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.help-req-body {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.help-req-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0 0 10px;
+}
+
+.help-req-desc {
+  color: var(--text-2);
+  line-height: 1.7;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.help-req-examples {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 30px;
+}
+
+.help-example-slot {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.help-example-img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.help-example-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.help-example-label.bad {
+  color: var(--red);
+}
+
+.help-example-label.good {
+  color: #2a7a4b;
+}
+
+.help-cta {
+  text-align: center;
+  padding: 16px 20px;
+}
+
+.help-cta-text {
+  color: var(--text-2);
+  max-width: 480px;
+  margin: 0 auto 24px;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .help-req-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    padding: 24px 20px;
+    row-gap: 16px;
+  }
+
+  .help-req-icon {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .help-req-body {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .help-req-examples {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}

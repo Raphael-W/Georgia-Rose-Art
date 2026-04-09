@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}Tools{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/commission.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/gallery.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header class="pageHeader">
+    <h1 class="smartHeader">Tools</h1>
+    <p>Manage site behaviour and access various helpers</p>
+  </header>
+
+  <section class="formCard">
+      <h1 style="margin: 0;">Commission Alert</h1>
+      <p class="hint" style="margin-bottom: 30px;">Add an alert at the top of the commission request form to alert clients of future disruptions (e.g. holidays)</p>
+      <div style="margin-bottom: 20px;">
+        <label for="alert_title">Title</label>
+        <input type="text" id="alert_title" name="alert_title" placeholder="Leave empty for default" value="{{ settings.alert.title if settings and settings.alert.title }}"/>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <label for="alert_message">Message</label>
+        <textarea id="alert_message" name="alert_message" placeholder="I will be travelling soon...">{{ settings.alert.message if settings and settings.alert.message }}</textarea>
+      </div>
+      <div>
+          <div style="display: flex;">
+              <label for="alert_message" style="margin-right: 15px;">Show Until (optional)</label>
+              <a id="clear-date" class="link" style="flex: 1; text-align: right;">Clear</a>
+          </div>
+        <input type="date" id="show_until" name="show_until" value="{{ settings.alert.show_until if settings and settings.alert.show_until }}"/>
+      </div>
+      <label class="checkboxRow">
+        <input type="checkbox" id="show_alert" {{ 'checked' if settings and settings.alert.show }}>
+        <span>Show alert</span>
+      </label>
+      <div style="width: 100%; text-align: end;">
+          <a class="filled" style="padding: 10px 16px; width: 120px;" id="save_changes">Save Changes</a>
+      </div>
+  </section>
+
+  <section class="formCard">
+    <h1 style="margin: 0;">Watermark Generator</h1>
+    <p class="hint" style="margin-bottom: 30px;">Add a watermark to any image to prevent people from stealing your art</p>
+    <div class="submissionContainer">
+      <div style="flex: 1 1 350px;">
+        <div class="artwork" id="watermark-photo" style="width: min(90%, 350px); margin: 0 auto;">
+            <figure class="art-frame static" style="margin: 0; width: 100%; aspect-ratio: 0.8; align-content: center;">
+                <div class="art-canvas" id="photo_canvas">
+                    <p class="submissionEmpty">Upload an image</p>
+                </div>
+            </figure>
+        </div>
+      </div>
+      <div class="actionPanel" style="max-width: 622px; margin: 0 auto;">
+        <div id="submissionActionsNeedImage" class="separate">
+            <a id="uploader" class="hollow" style="margin: 0; cursor: pointer;">Upload Photo</a>
+            <a id="download-watermark" download="watermark.jpg" class="filled disabled" style="margin: 0;">Download photo</a>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="imagePicker" accept="image/*" style="display:none"/>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ static_url('js/watermark.js') }}"></script>
+<script>
+    const saveButton = document.getElementById("save_changes");
+
+    function setSpinner(element, show) {
+      // Wrap the button text if not done yet
+      if (!element.querySelector(".btn-text")) {
+          const span = document.createElement("span");
+          span.className = "btn-text";
+          span.innerHTML = element.innerHTML;   // keep all original content
+          element.innerHTML = "";
+          element.appendChild(span);
+
+          // Inject spinner container
+          const spinner = document.createElement("div");
+          spinner.className = "btn-spinner";
+          spinner.style.display = "none"; // hidden by default
+          spinner.innerHTML = `
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                  <style>
+                      .spinner_aj0A { transform-origin: center; animation: spinner_KYSC .75s infinite linear; }
+                      @keyframes spinner_KYSC { 100% { transform: rotate(360deg); } }
+                  </style>
+                  <path d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z" class="spinner_aj0A"/>
+              </svg>
+          `;
+          element.appendChild(spinner);
+      }
+
+      const text = element.querySelector(".btn-text");
+      const spinner = element.querySelector(".btn-spinner");
+
+      if (show) {
+          text.style.display = "none";
+          spinner.style.display = "inline-block";
+      } else {
+          text.style.display = "inline-block";
+          spinner.style.display = "none";
+      }
+    }
+
+    function enableLoadState() {
+        saveButton.classList.add("disabled");
+        setSpinner(saveButton, true);
+    }
+
+    function disableLoadState() {
+        saveButton.classList.remove("disabled");
+        setSpinner(saveButton, false);
+    }
+
+    let saveChanges = document.getElementById('save_changes');
+    saveChanges.addEventListener("click", event => {
+        enableLoadState()
+        fetch("/api/update-settings", {
+            method: "POST",
+            headers: {"Content-Type": "application/json", 'X-CSRFToken': "{{ csrf_token() }}"},
+            credentials: 'same-origin',
+            body: JSON.stringify({
+                alert: {
+                    title: document.getElementById("alert_title").value,
+                    message: document.getElementById("alert_message").value,
+                    show: document.getElementById("show_alert").checked,
+                    show_until: document.getElementById("show_until").value
+                }
+            })
+
+        })
+            .then(async (res) => {
+                disableLoadState()
+            });
+    });
+
+    let clearDate = document.getElementById('clear-date');
+    let dateInput = document.getElementById('show_until')
+    clearDate.addEventListener("click", event => {
+        dateInput.value = "";
+    });
+</script>
+{% endblock %}

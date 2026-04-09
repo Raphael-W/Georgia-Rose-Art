@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}How to Choose a Good Reference Photo{% endblock %}
+{% block description %}Tips for choosing the best reference photo for your custom pet paw-trait commission.{% endblock %}
+{% block og_url %}https://georgiarose.art/guide/reference-photo{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/home.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/help.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header class="page-hero">
+    <h1 class="page-hero-headline">How to choose a <em>good</em> reference photo</h1>
+    <p class="page-hero-sub">A great paw-trait starts with a great photo. Here's what to look for before you submit.</p>
+  </header>
+
+  <div class="help-requirements">
+
+    <div class="help-req-card">
+      <div class="help-req-icon">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M3 15l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="help-req-body">
+        <h2 class="help-req-title">High resolution &amp; sharp focus</h2>
+        <p class="help-req-desc">The photo should be clear and crisp. The more detail visible in the photo, the more detail I can capture in the paw-trait. Avoid screenshots of other photos or heavily cropped images, as these lose quality.</p>
+      </div>
+      <div class="help-req-examples">
+        <div class="help-example-slot">
+          <img src="{{ static_url("images/quality-bad.webp") }}" class="help-example-img">
+          <span class="help-example-label bad">Too blurry</span>
+        </div>
+        <div class="help-example-slot">
+          <img src="{{ static_url("images/quality-good.webp") }}" class="help-example-img">
+          <span class="help-example-label good">Sharp &amp; clear</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="help-req-card">
+      <div class="help-req-icon">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="9" r="4" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="help-req-body">
+        <h2 class="help-req-title">Face clearly visible</h2>
+        <p class="help-req-desc">The face — especially the eyes — must be fully visible and well-lit. Side profiles, faces turned away, or photos where the face is obscured by fur, shadows, or other objects make it very difficult to capture a likeness. Front-facing or three-quarter angles work best.</p>
+      </div>
+      <div class="help-req-examples">
+        <div class="help-example-slot">
+          <img src="{{ static_url("images/visibility-bad.webp") }}" class="help-example-img">
+          <span class="help-example-label bad">Face turned away</span>
+        </div>
+        <div class="help-example-slot">
+          <img src="{{ static_url("images/visibility-good.webp") }}" class="help-example-img">
+          <span class="help-example-label good">Face forward</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="help-req-card">
+      <div class="help-req-icon">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.95 16.95l1.41 1.41M5.64 18.36l1.42-1.42M16.95 7.05l1.41-1.41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="help-req-body">
+        <h2 class="help-req-title">Good lighting</h2>
+        <p class="help-req-desc">Natural daylight is ideal. Avoid photos taken in dim or dark conditions, or where a flash has created harsh shadows or washed-out areas. Strong back lighting (where your pet is in front of a bright window) can also make it hard to see the details.</p>
+      </div>
+      <div class="help-req-examples">
+        <div class="help-example-slot">
+          <img src="{{ static_url("images/lighting-bad.webp") }}" class="help-example-img">
+          <span class="help-example-label bad">Too dark / harsh flash</span>
+        </div>
+        <div class="help-example-slot">
+          <img src="{{ static_url("images/lighting-good.webp") }}" class="help-example-img">
+          <span class="help-example-label good">Natural daylight</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="help-cta">
+    <p class="help-cta-text">Not sure? You can always upload the best photo you have and add a note. I'll let you know if I need something different.</p>
+    <a id="back-to-form" href="/request" class="filled hero-cta" style="display: none">Close guide (back to form)</a>
+  </div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function valid_opener() {
+  const openerExists = window.opener && !window.opener.closed
+  if (!openerExists) {return false}
+
+  return window.opener.location.pathname === '/request'
+}
+
+const backToFormButton = document.getElementById("back-to-form");
+if (valid_opener()) {
+  backToFormButton.style.display = "";
+}
+
+backToFormButton.addEventListener('click', (e) => {
+  if (valid_opener()) {
+    e.preventDefault();
+    window.close();
+  }
+});
+</script>
+{% endblock %}

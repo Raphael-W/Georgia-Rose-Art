@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {%- if data and readonly -%}View Commission
+  {%- elif data and not readonly -%}Edit Commission
+  {%- else -%}Create Commission
+  {%- endif -%}
+{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/commission.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/gallery.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header class="pageHeader">
+    <h1 class="smartHeader">{% if not data %} Create Commission {% else %} Commission Data {% endif %}</h1>
+    {% if not data %}
+    <p>Fill out the form below to create a new commission</p>
+    {% endif %}
+    {% if data %}
+    <a class="link backLink" href="/admin/dashboard">Back to Dashboard</a>
+  {% endif %}
+  </header>
+
+  <section class="formCard" aria-labelledby="formTitle" style="padding: clamp(90px, calc(8vw + 10px), 100px) clamp(16px, calc(4vw + 10px), 100px) clamp(16px, calc(4vw + 10px), 100px);">
+    <form enctype="multipart/form-data" id="commission_form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <input type="hidden" name="admin" value="True"/>
+    {% if data %}
+      <input type="hidden" name="id" value="{{data.id}}"/>
+    {% endif %}
+
+    {% if data %}
+      <div class="cornerWrapper">
+          <div class="cornerActions">
+            {% if readonly %}
+              <a style="visibility: hidden;" class="filled">Placeholder</a>
+              <a href="/admin/commission/edit/{{data.id}}" class="filled" data-enter-activates="true" tabindex="1">Edit Commission</a>
+            {% else %}
+              <a href="/admin/commission/view/{{data.id}}" class="filled danger" data-enter-activates="true" tabindex="1">Discard Changes</a>
+              <a id="submit_form" class="filled submitButton" data-enter-activates="true" tabindex="1">
+                  Save Changes
+              </a>
+            {% endif %}
+          </div>
+              <div class="cornerError">
+               <div class="errorMsgContainer" id="submit_error_container" style="text-align: center;"></div>
+              </div>
+      </div>
+    {% endif %}
+
+    {% include 'pages/commissions/partials/client_fields.html' %}
+
+    {% include 'pages/commissions/partials/pawtrait.html' %}
+
+      <div>
+        <label>Notes</label>
+        <textarea class="{{ 'readonly' if readonly }}" id="details" name="details" placeholder="Add anything else that comes to mind..." {{'tabindex=-1' if readonly}} {{ 'readonly' if readonly }}>{% if data %}{{ data.details }}{% endif %}</textarea>
+      </div>
+
+      {% if not readonly and not data%}
+      <div style="text-align: center">
+          <a id="submit_form" class="filled submitButton" tabindex="0" data-enter-activates="true" style="width: 160px;">Create Commission</a>
+          <div class="errorMsgContainer" id="submit_error_container" style="text-align: center;"></div>
+      </div>
+      {% endif %}
+    </form>
+  {% if data and (not readonly or submission_photo) %}
+    <div style="height: 80px;"></div>
+    {% include 'pages/commissions/submission_photo.html' %}
+    {% include 'pages/commissions/testimonial.html' %}
+  {% endif %}
+  {% if data and not readonly %}
+      <div class="deleteButtonWrapper">
+        <a href="/admin/commission/delete/{{data.id}}" class="filled danger">Delete Commission</a>
+      </div>
+  {% endif %}
+  </section>
+
+  {% include 'pages/commissions/partials/admin_payment.html' %}
+{% endblock %}
+
+{% block scripts %}
+{% if not readonly %}
+  <script src="{{ static_url('js/commission_form.js') }}" readonly="{{readonly}}" data_present="{{'True' if data else 'False' }}" admin="True" selected_reference="{{ data.selected_reference if data and data.selected_reference else '' }}"></script>
+{% endif %}
+
+{% include 'pages/commissions/scripts/admin_payment_fee.html' %}
+{% if data and submission_photo %}{% include 'pages/commissions/scripts/admin_image_loading.html' %}{% endif %}
+{% if readonly and data %}{% include 'pages/commissions/scripts/admin_view_readonly.html' %}{% endif %}
+{% if data %}{% include 'pages/commissions/scripts/admin_copy_clipboard.html' %}{% endif %}
+{% include 'pages/commissions/scripts/enter_key_activate.html' %}
+{% endblock %}

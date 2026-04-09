@@ -1,0 +1,15 @@
+<div class="testimonialContainer">
+<h1>Testimonial</h1>
+<div class="grid twoCol" style="margin-bottom: 20px;">
+    <div>
+        <label for="{{ 'testimonial_first_name' if not readonly }}">Testimonial's First Name</label>
+        <input class="{{ 'readonly' if readonly }}" type="text" id="testimonial_first_name" name="testimonial_first_name" placeholder="{{ data.first_name if (not readonly) }}" {{'tabindex=-1' if readonly}} {% if data.testimonial_first_name %} value="{{ data.testimonial_first_name }}" {% else %} value="{{ data.first_name if (readonly and data.testimonial)}}" {% endif %} {{ 'readonly' if readonly }}/>
+    </div>
+    <div>
+        <label for="{{ 'testimonial_last_name' if not readonly }}">Testimonial's Last Name</label>
+        <input class="{{ 'readonly' if readonly }}" type="text" id="testimonial_last_name" name="testimonial_last_name"  placeholder="{{ data.last_name if (not readonly) }}" {{'tabindex=-1' if readonly}} {% if data.testimonial_last_name %} value="{{ data.testimonial_last_name }}" {% else %} value="{{ data.last_name if (readonly and data.testimonial)}}" {% endif %} {{ 'readonly' if readonly }}/>
+    </div>
+</div>
+    <label for="{{ 'testimonial' if not readonly }}">Testimonial Message</label>
+    <textarea {{ 'readonly' if readonly }} class="{{ 'readonly' if readonly }}" id="testimonial" name="testimonial" placeholder="{{ 'What was their reaction?' if not readonly }}">{{ data.testimonial if data.testimonial }}</textarea>
+</div>

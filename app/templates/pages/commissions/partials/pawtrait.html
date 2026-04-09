@@ -1,0 +1,65 @@
+<div class="subsection">
+<h1 id="formTitle" class="sectionTitle">{{ '...and your furry friend' if not admin else 'Paw-trait Data' }}</h1>
+    <div class="grid twoCol">
+    <div>
+        <label for="{{ 'pet_name' if not readonly }}" class="{{ 'required' if not readonly}}">{{'Their Name' if not admin else 'Pet Name'}}</label>
+        <input class="{{ 'readonly' if readonly }}" type="text" id="pet_name" name="pet_name" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="e.g. Oscar" {{'tabindex=-1' if readonly}} {% if data %}value="{{ data.pet_name }}"{% endif %} {{ 'readonly' if readonly }} required>
+    </div>
+    <div>
+        <label for="{{ 'pet_type' if not readonly }}" class="{{ 'required' if not (admin or readonly) }}">Animal / Breed</label>
+        <input class="{{ 'readonly' if readonly }}" type="text" id="pet_type" name="pet_type" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="{{ 'e.g. Dog - Labrador' if not data }}" {{'tabindex=-1' if readonly}} {% if data %}value="{{ data.pet_type }}"{% endif %} {{ 'readonly' if readonly }} {{ 'required' if not admin }}/>
+    </div>
+    </div>
+    {% if data and readonly %}
+        {% if data.reference_photos|length > 0 %}
+            <div class="formQuestion fileUpload" name="pet_refs">
+                <h2 class="label">Reference Photos</h2>
+                <p class="hint">Below are all of the reference images uploaded by the client</p>
+                <div id="full_container" class="photoContainer">
+                    <div class="referencePhotos" id="preview_container">
+                        {% for photo_id in data.reference_photos %}
+                            <a href="/admin/image/{{photo_id}}?mode=pretty" class="previewImage">
+                                <img src="/admin/image/{{photo_id}}?mode=thumb">
+                                {% if admin %}
+                                    <div class="chosenReference" style="{{ 'visibility: visible;' if data.selected_reference == photo_id else 'visibility: hidden;' }}">Selected</div>
+                                {% endif %}
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <a class="filled downloadButton" href="/admin/zip/{{data.id}}" style="padding: 7px 16px;" download>Download All</a>
+            </div>
+        {% endif %}
+    {% else %}
+    <div class="formQuestion fileUpload" name="pet_refs">
+        <h2 class="label {{ 'required' if not (admin or readonly) }}">{{ 'Your favourite photos of them' if not admin else 'Upload reference photos' }}</h2>
+        <p class="hint">
+            {% if not admin %}
+                Select a few - please refer to <a href="/guide/reference-photo" class="link open-new-tab">this guide</a> on selecting the best reference photos (opens in new tab)
+            {% else %}
+                Click on the reference you will be using for the paw-trait. Click again to unselect
+            {% endif %}
+        </p>
+        <div id="full_container" class="photoContainer {{'empty' if (data and data.reference_photos|length == 0) or (not data) else ''}}">
+            <div class="allPhotos">
+                <div class="referencePhotos" id="preview_container">
+                    {% if data and data.reference_photos|length > 0 %}
+                        {% for photo_id in data.reference_photos %}
+                            <a id="{{photo_id}}" class="previewImage" onclick="selectReference('{{photo_id}}')">
+                                <img src="/admin/image/{{photo_id}}?mode=thumb">
+                                <button type='button' class="removeBtn removeServerReference">×</button>
+                                {% if admin %}
+                                    <div class="chosenReference" style="{{ 'visibility: visible;' if data.selected_reference == photo_id else 'visibility: hidden;' }}">Selected</div>
+                                {% endif %}
+                            </a>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+            <div class="errorMsgContainer" id="error_msg"></div>
+        </div>
+        <label for="pet_refs" id="upload_refs_button" for="pet_refs" class="filled uploadLabel" role="button" data-enter-activates="true" tabindex="0" style="padding: 7px 16px;">Select photos</label>
+        <input type="file" id="pet_refs" name="pet_refs" accept="image/jpeg, image/png, image/webp, image/bmp, image/tiff, image/heif, image/heic, image/avif" multiple />
+    </div>
+    {% endif %}
+</div>

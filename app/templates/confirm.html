@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ title }}</title>
+
+  <link rel="stylesheet" href="{{ static_url('css/style.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/commission.css') }}">
+  {% include 'partials/favicon.html' %}
+
+</head>
+<body>
+  <div class="page center" style="margin: auto auto;">
+    <section class="formCard" style="text-align:center;" aria-labelledby="formTitle">
+      <h1 class="smartHeader" style="font-family: sans-serif; {{ 'margin-bottom: 5px;' if subheading}}">{{ question }}</h1>
+      {% if subheading %}
+        <p class="hint" style="font-size: 1rem; margin-bottom: 23px;">{{ subheading }}</p>
+      {% endif %}
+      <div class="deleteActions">
+        <a href="{{ no_href }}" class="filled">{{ no }}</a>
+        <a id="action-button" class="filled danger">{{ yes }}</a>
+      </div>
+    </section>
+  </div>
+<script>
+  document.getElementById("action-button").addEventListener("click", event => {
+      fetch("{{ yes_href }}", {
+            method: "POST",
+            headers:{'X-CSRFToken': "{{ csrf_token() }}"},
+            credentials:'same-origin'
+      })
+      .then(async res => {
+        if (res.ok) {
+          window.location.replace("{{ return_href if return_href else no_href }}");
+        }
+      })
+      .catch(err => {
+        console.error("Error:", err);
+      });
+    });
+</script>
+</body>
+</html>

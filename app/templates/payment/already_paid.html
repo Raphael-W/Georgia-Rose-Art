@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/commission.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header class="pageHeader">
+    <h1 class="smartHeader">Payment already complete!</h1>
+      <p style="font-size: 1.2rem; padding-bottom: 10px;">Your paw‑trait has already been paid for, and is being worked on right now</p>
+      <p style="font-size: 1.2rem;">If you have any questions, don't hesitate to contact me at <a href="mailto:contact@georgiarose.art" class="link">contact@georgiarose.art</a></p>
+    <a href="/" class="filled" style="margin-top: 20px;">Let's go home</a>
+  </header>
+{% endblock %}

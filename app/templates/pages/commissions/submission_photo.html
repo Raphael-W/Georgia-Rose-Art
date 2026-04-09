@@ -1,0 +1,37 @@
+<h1>Final Drawing</h1>
+
+<div class="submissionContainer">
+    <div style="flex: 1 1 350px;">
+        <div class="artwork {{ 'loading' if submission_photo }}" id="submission_photo" style="width: min(90%, 350px); margin: 0 auto;">
+            <figure class="art-frame static" style="margin: 0; width: 100%">
+                <div class="art-canvas" id="photo_canvas">
+                    {% if submission_photo %}
+                        <img src="/admin/image/{{ submission_photo.id }}" id="{{ submission_photo.id }}" loading="lazy" decoding="async">
+                    {% else %}
+                        <div style="width: 100%; aspect-ratio: 0.7; align-content: center">
+                            <p class="submissionEmpty">No drawing yet</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </figure>
+        </div>
+    </div>
+
+    <div class="actionPanel" style="max-width: 622px; margin: 0 auto;">
+        {% if not readonly %}
+            <div class="separate">
+                <label id="upload_submission_button" for="final_submission" class="filled uploadLabel">
+                    {{ "Select new photo" if submission_photo else "Select photo"}}
+                </label>
+                <a class="filled danger {{ 'disabled' if not submission_photo }}" style="margin: 0;" id="remove_submission">Remove photo</a>
+            </div>
+        {% else %}
+            <div id="submissionActionsNeedImage" class="separate" style="{{ 'visibility: hidden' if not submission_photo }}">
+                <a id="hide_submission" class="hollow" style="margin: 0;">{{ 'Show' if data.hide else 'Hide' }} on home page</a>
+                <a href="/admin/image/{{ submission_photo.id }}?mode=original" download="{{ 'Drawing of '~data.pet_name if data.pet_name else submission_photo }}.jpg" class="filled" style="margin: 0;">Download photo</a>
+            </div>
+        {% endif %}
+    </div>
+
+<input type="file" id="final_submission" name="final_submission" accept="image/jpeg, image/png, image/webp, image/bmp, image/tiff, image/heif, image/heic, image/avif"/>
+</div>

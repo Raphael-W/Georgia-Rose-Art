@@ -1,0 +1,276 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ device.label }}{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/devices.css') }}">
+{% endblock %}
+
+{% block content %}
+  <header class="pageHeader" style="margin-bottom: 15px;">
+      <div id="name-no-edit" class="nameEdit">
+          <h1 class="smartHeader" style="margin: 0 10px 0 0;" id="device-name">{{ device.label }}</h1>
+          <div class="iconCircle" id="edit-name">
+            <img src="/static/icons/edit.svg" alt="Edit name">
+          </div>
+      </div>
+      <div id="name-edit" class="nameEdit" style="display: none">
+          <input class="smartHeader" value="{{ device.label }}" style="margin-right: 10px;" id="name-edit-input">
+          <div class="nameEdit" style="margin-bottom: 0">
+              <div class="iconCircle" id="confirm-edit">
+                <img src="/static/icons/tick.svg" alt="Edit name">
+              </div>
+              <div class="iconCircle" id="cancel-edit">
+                <img src="/static/icons/cross.svg" alt="Edit name">
+              </div>
+          </div>
+      </div>
+      <a class="link backLink" href="/dev/devices" style="display: block">Back to Devices</a>
+  </header>
+  <div class="devicePage">
+
+<!-- Main grid (cards) -->
+<section class="deviceGrid">
+  <div class="deviceCard">
+      <div class="deviceCellInner" style="margin-bottom: 16px;">
+        <h2 class="deviceCardTitle" style="margin: 0;" id=>Device info</h2>
+          <span class="deviceTag red" style="display: {{ "unset" if device.block else "none" }}" id="blocked-tag">Blocked</span>
+          <span class="deviceTag blue" style="display: {{ "unset" if device.dev else "none" }}" id="dev-tag">Developer</span>
+          {% if this_device %}
+              <span class="deviceTag">This device</span>
+          {% endif %}
+      </div>
+
+    <dl class="deviceFacts">
+      <div class="fact">
+        <dt>Device ID</dt>
+        <dd class="truncate id">{{ device.device_id }}</dd>
+      </div>
+      <div class="fact">
+        <dt>Registered</dt>
+        <dd>{{ device.time_since_registered }}</dd>
+      </div>
+      <div class="fact">
+        <dt>Last seen</dt>
+        <dd>{{ device.time_since_seen }}</dd>
+      </div>
+        <div class="fact">
+            <dt>Activity</dt>
+            <dd>
+                <div class="activity-bar">
+                    {% for lvl in device.activity %}
+                      <div class="activity-line level-{{ lvl }}"></div>
+                    {% endfor %}
+                  </div>
+            </dd>
+        </div>
+    </dl>
+  </div>
+
+  {% if not this_device %}
+  <div class="deviceCard deviceCardWide">
+    <h2 class="deviceCardTitle">Actions</h2>
+    <div class="autoAdapt">
+      <a class="hollow" id="block-device">{{ "Unblock" if device.block else "Block" }} device</a>
+      <a class="hollow" id="mark-dev">{{ "Unmark" if device.dev else "Mark" }} as developer</a>
+      <a class="filled danger" href="/dev/device/delete/{{ device.device_id }}">Remove device</a>
+    </div>
+  </div>
+  {% endif %}
+
+</section>
+
+<!-- Events list -->
+<section class="deviceSection">
+  <div class="deviceSectionHeader">
+    <h2 class="deviceSectionTitle">All events</h2>
+    <div class="deviceSectionTools">
+      <a class="hollow" href="/dev/events/{{ device.device_id }}">Export All</a>
+    </div>
+  </div>
+
+<div class="deviceTableWrap">
+  <table class="deviceTable">
+    <thead>
+      <tr>
+        <th>Action</th>
+        <th>Entity</th>
+        <th>Status</th>
+        <th>Message</th>
+        <th class="col-time">Time</th>
+      </tr>
+    </thead>
+      <tbody>
+
+      {% for event in device.events %}
+        <tr onclick="window.open('/dev/event/{{ event.id }}', '_blank')" style="cursor: pointer;">
+            <td class="truncate">{{ event.action_pretty }}</td>
+            <td class="muted truncate" style="max-width: 250px;">
+                {% if event.entity_link %}
+                  <a class="link" href={{ event.entity_link }} onclick="event.stopPropagation()">{{ event.entity_label }}</a>
+                {% else %}
+                  {{ event.entity_label }}
+                {% endif %}
+            </td>
+            <td>
+              <span class="deviceBadge {{ "ok" if event.success else "bad" }}">{{ "Success" if event.success else "Failed" }}</span>
+            </td>
+            <td style="white-space: pre-line;">{{ event.message if event.message else "—"}}</td>
+            <td class="muted col-time">{{ event.time_since}}</td>
+          </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+</section>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const editButton = document.getElementById("edit-name");
+    const cancelButton = document.getElementById("cancel-edit");
+    const confirmButton = document.getElementById("confirm-edit");
+
+    {% if not this_device %}
+    const blockDeviceButton = document.getElementById("block-device");
+    const blockedTag = document.getElementById("blocked-tag");
+
+    const markDevButton = document.getElementById("mark-dev");
+    const devTag = document.getElementById("dev-tag");
+    {% endif %}
+
+    const noEditDiv = document.getElementById("name-no-edit");
+    const editDiv = document.getElementById("name-edit");
+    const nameInput = document.getElementById("name-edit-input");
+    const deviceName = document.getElementById("device-name")
+
+    function forceReloadBack() {
+      //To be called if an action on this page causes the previous page to be outdated
+       document.querySelectorAll('a.backLink').forEach(el => el.classList.remove('backLink'));
+    }
+
+    function updateName() {
+        const newName = nameInput.value;
+
+        fetch("/api/device/rename/{{ device.device_id }}", {
+            method: "POST",
+            headers:{"Content-Type": "application/json", 'X-CSRFToken': "{{ csrf_token() }}"},
+            credentials:'same-origin',
+            body: JSON.stringify({
+              new_name: newName
+            })
+
+        })
+      .then(async (res) => {
+        forceReloadBack();
+        if (res.ok) {
+            noEditDiv.style.display = "flex";
+            editDiv.style.display = "none";
+            deviceName.innerText = newName;
+        }
+        else {
+            noEditDiv.style.display = "flex";
+            editDiv.style.display = "none";
+        }
+      })
+      .catch(err => {
+        console.error("Error:", err);
+        noEditDiv.style.display = "flex";
+        editDiv.style.display = "none";
+      });
+    }
+
+    function toggleDeviceBlock() {
+        fetch("/api/device/toggle-block/{{ device.device_id }}", {
+          method: "POST",
+          headers: { "X-CSRFToken": "{{ csrf_token() }}" },
+          credentials: "same-origin",
+        })
+        .then(res => {
+          if (!res.ok) throw new Error("Request failed");
+          return res.json();
+        })
+        .then(data => {
+          forceReloadBack();
+          if (data.status === "blocked") {
+            blockDeviceButton.innerText = "Unblock device";
+            blockedTag.style.display = "unset";
+          }
+
+          else if (data.status === "unblocked") {
+            blockDeviceButton.innerText = "Block device";
+            blockedTag.style.display = "none";
+          }
+
+        })
+        .catch(err => {
+          console.error(err);
+        });
+    }
+
+    function toggleDeveloper() {
+        forceReloadBack();
+        fetch("/api/device/toggle-dev/{{ device.device_id }}", {
+          method: "POST",
+          headers: { "X-CSRFToken": "{{ csrf_token() }}" },
+          credentials: "same-origin",
+        })
+        .then(res => {
+          if (!res.ok) throw new Error("Request failed");
+          return res.json();
+        })
+        .then(data => {
+          if (data.status === "marked_dev") {
+            markDevButton.innerText = "Unmark as developer";
+            devTag.style.display = "unset";
+          }
+
+          else if (data.status === "unmarked_dev") {
+            markDevButton.innerText = "Mark as developer";
+            devTag.style.display = "none";
+          }
+
+        })
+        .catch(err => {
+          console.error(err);
+        });
+    }
+
+    editButton.addEventListener("click", (event) => {
+      noEditDiv.style.display = "none";
+      editDiv.style.display = "flex";
+      nameInput.select();
+    });
+
+    cancelButton.addEventListener("click", (event) => {
+      noEditDiv.style.display = "flex";
+      editDiv.style.display = "none";
+    });
+
+    confirmButton.addEventListener("click", (event) => {
+        updateName();
+    });
+
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+          if (nameInput.style.display !== "none") {
+              updateName();
+          }
+      }
+    });
+
+    {% if not this_device %}
+    blockDeviceButton.addEventListener("click", (event) => {
+        toggleDeviceBlock()
+    });
+
+    markDevButton.addEventListener("click", (event) => {
+        toggleDeveloper()
+    });
+    {% endif %}
+</script>
+{% endblock %}

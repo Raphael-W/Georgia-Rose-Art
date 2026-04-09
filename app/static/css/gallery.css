@@ -1,0 +1,122 @@
+#gallery {
+  margin: 0 auto;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+#gallery.loaded {
+  opacity: 1 !important;
+}
+
+.artwork {
+  display: flex;
+  position: relative;
+  box-sizing: content-box;
+  width: var(--artwork-width, 280px);
+}
+
+.artwork img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 0;
+  border-radius: var(--inner-radius);
+
+  box-shadow:
+    inset 0 0 0 1px rgba(0,0,0,0.08),
+    0 8px 20px rgba(0,0,0,0.25);
+
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.loading {
+  opacity: 1;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.2); }
+}
+
+.artwork img.loaded {
+  opacity: 1;
+}
+
+.remove {
+  display: none !important;
+}
+
+.art-frame {
+  --wood: #b28f5f;          /* base colour you control */
+  --inner: calc(var(--width-px, 280px) * 0.02);
+  --outer: calc(var(--width-px, 280px) * 0.02);
+  --inner-radius: calc(var(--width-px, 280px) * 0.01);
+
+  aspect-ratio: var(--w) / var(--h);
+  width: 100%;
+  height: auto;
+
+  position: relative;
+  display: inline-block;
+  padding: calc(var(--inner) + var(--outer) + var(--inner-radius));
+  border-radius: 0;
+  margin: calc(10px + 1vw);
+
+  /* Outer wood */
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--wood) 85%, #000 15%),
+      var(--wood),
+      color-mix(in srgb, var(--wood) 85%, #fff 15%)
+    );
+
+  box-shadow:
+    15px 25px 30px rgba(0,0,0,0.40),
+    inset 0 2px 4px rgba(255,255,255,0.35),
+    inset 0 -6px 10px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease;
+}
+
+/* Inner bevel */
+.art-frame::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--outer) + var(--inner-radius));
+  border-radius: 0;
+  padding: calc(var(--inner) + var(--inner-radius));
+
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--wood) 50%, #000 50%),
+      color-mix(in srgb, var(--wood) 90%, #fff 10%)
+    );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,0.25),
+    inset 0 -4px 8px rgba(0,0,0,0.35);
+  pointer-events: none;
+}
+
+.art-frame:hover {
+  transform: scale(1.02);
+}
+
+.art-frame.static:hover {
+  transform: none !important;
+}
+
+.art-canvas {
+  position: relative;
+}

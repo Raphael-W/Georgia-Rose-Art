@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Payment Complete</title>
+
+  <link rel="stylesheet" href="{{ static_url('css/style.css') }}">
+    <link rel="stylesheet" href="{{ static_url('css/message.css') }}">
+
+  <script>
+        initialize();
+
+        async function initialize() {
+          const queryString = window.location.search;
+          const urlParams = new URLSearchParams(queryString);
+          const sessionId = urlParams.get('session_id');
+          const response = await fetch(`/api/stripe/session-status?session_id=${sessionId}`);
+          const session = await response.json();
+
+          if (session.status == 'open') {
+            window.location.replace(`{{ checkout_url }}/${session.commission_id}`)
+          } else if (session.status == 'complete') {
+            document.getElementById('success').classList.remove('hidden');
+          }
+        }
+  </script>
+
+  {% include 'partials/favicon.html' %}
+
+</head>
+<body>
+
+<div class="page hidden" id="success">
+    <div class="centeredContent">
+        <div class="card container">
+            <div class="svgCircle">
+            <img src="{{ static_url('icons/tick.svg') }}" alt="Sent" class="svgIcon">
+            </div>
+            <h2 class="cardTitle">Payment Successful!</h2>
+            <p class="cardSub">Your paw-trait is confirmed and ready to begin :)</p>
+            <a href="/" class="btn">Go Home</a>
+        </div>
+    </div>
+  </div>
+</body>
+</html>

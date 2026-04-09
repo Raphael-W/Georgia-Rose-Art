@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Logs{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/logs.css') }}">
+{% endblock %}
+
+{% macro render_entries(entries_by_date) %}
+  {% for date, entries in entries_by_date.items() %}
+    <div class="logFeed-dateHeader">{{ date }}</div>
+    {% for log in entries %}
+      <details class="logEntry {{ log.level | lower }}">
+        <summary class="logEntry-summary">
+          <div class="logEntry-aside">
+            <span class="logBadge {{ log.level | lower }}">{{ log.level }}</span>
+            <span class="logEntry-time">{{ log.time }}</span>
+          </div>
+          <div class="logEntry-body">
+            <span class="logEntry-source">{{ log.source }}</span>
+            <span class="logEntry-message">{{ log.title }}</span>
+          </div>
+          {% if log.body %}
+            <span class="logEntry-chevron">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          {% endif %}
+        </summary>
+        {% if log.body %}
+          <div class="logEntry-detail">
+            <pre class="logEntry-traceback">{{ log.body }}</pre>
+          </div>
+        {% endif %}
+      </details>
+    {% endfor %}
+  {% endfor %}
+{% endmacro %}
+
+{% block content %}
+  <header class="pageHeader">
+      <h1 class="smartHeader">System Logs</h1>
+      <a class="link backLink" href="/dev/dashboard" style="display: block">Back to Dashboard</a>
+  </header>
+
+  <div style="position: relative; padding-top: 80px;">
+    <div class="cornerWrapper" style="top: 0;">
+      <div class="cornerActions">
+          <a style="visibility: hidden;" class="filled">Placeholder</a>
+          <a href="/dev/logs/clear" class="hollow">Mark as Read</a>
+      </div>
+    </div>
+
+    <div class="logFeed">
+
+      {% if new_entries %}
+        {{ render_entries(new_entries) }}
+      {% else %}
+        <p class="logFeed-empty">No new log entries.</p>
+      {% endif %}
+
+      {% if seen_entries %}
+        <details class="logFeed-seenDrawer">
+          <summary class="logFeed-seenToggle">
+            <span>Previously seen</span>
+            <span class="logEntry-chevron">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </summary>
+          <div class="logFeed-seenContent">
+            {{ render_entries(seen_entries) }}
+          </div>
+        </details>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>html { visibility: hidden; }</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="{% block description %}Georgia Rose Art — Hand drawn pet paw‑traits{% endblock %}">
+  <title>{% block title %}Georgia Rose Art{% endblock %}</title>
+
+  <meta property="og:url" content="{% block og_url %}https://georgiarose.art/{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ self.title() | trim }}">
+  <meta property="og:description" content="{{ self.description() | trim }}">
+  <meta property="og:image" content="https://georgiarose.art/static/site/banner.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:domain" content="georgiarose.art">
+  <meta property="twitter:url" content="{{ self.og_url() | trim }}">
+  <meta name="twitter:title" content="{{ self.title() | trim }}">
+  <meta name="twitter:description" content="{{ self.description() | trim }}">
+  <meta property="twitter:image" content="https://georgiarose.art/static/site/banner.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VisualArtist",
+      "name": "Georgia Rose",
+      "url": "https://georgiarose.art",
+      "description": "{{ self.description() | trim}}"
+    }
+  </script>
+
+  <link rel="stylesheet" href="{{ static_url('css/style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  {% block extra_css %}{% endblock %}
+  {% include 'partials/favicon.html' %}
+</head>
+<body>
+{% if development %}
+    <div class="devBanner">
+    This site is running in a development environment!
+    </div>
+{% endif %}
+
+  <div class="page">
+    {% include 'partials/header.html' %}
+    {% block content %}{% endblock %}
+  </div>
+
+  {% include 'partials/footer.html' %}
+
+  <script src="{{ static_url('js/backLinkManager.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

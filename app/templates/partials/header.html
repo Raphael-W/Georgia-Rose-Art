@@ -1,0 +1,95 @@
+<header class="siteHeader" role="banner">
+  <nav class="navBar" role="navigation">
+  <!-- Burger button -->
+        <a href="/" class="logo" aria-label="Go to homepage">
+          <svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 132" aria-hidden="true">
+            <defs>
+              <style>
+                .cls-1 {
+                  fill: none;
+                }
+                .cls-2 {
+                  fill: currentColor;
+                  stroke: currentColor;
+                  stroke-miterlimit: 10;
+                  stroke-width: 4px;
+                }
+              </style>
+            </defs>
+            <g id="Layer_1-2" data-name="Layer 1">
+              <rect class="cls-1" width="136" height="132"/>
+              <path class="cls-2" d="M67.84,2.66c5.11-.26,4.01,5.78,1.15,4.94-5.91-1.73-17.57,5.87-23.84,12.97-15.17,17.19-23.2,49.57.27,62.56,11.46,5.9,36.16-15.05,38.02-26.81,1.97-12.48-23.15,3.52-30.43-.6-5.61-4.12,53.43-24.42,64.26-20.34.68.26.17,1.08-1.12,2.29-2.64,2.47-15.3,6.86-20.04,8.87-6.27,2.66-5.58,15.5-6.03,29.65-.55,17.14.22,34.2-1.36,47.3-1.13,9.37-8.17,6-8.06-.36.41-22.18,3.5-26.98,2.64-46.96C5.02,136.07-5.16,6.31,67.84,2.66Z"/>
+            </g>
+          </svg>
+        </a>
+
+  <div class="navToggleContainer">
+      <button class="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
+          <span></span>
+          <span></span>
+          <span></span>
+      </button>
+      {% if (new_commission_count + new_dev_log_count) > 0 %}
+        <span id="burgerBadge" class="navBadge" style="position: absolute; right: -2px; top: 2px">{{ new_commission_count + new_dev_log_count }}</span>
+      {% endif %}
+  </div>
+
+    <ul class="navLinks" id="primaryNav">
+      <li><a href="/">Home</a></li>
+      <li><a href="/request">Request</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/contact">Contact</a></li>
+
+        {%  if verified_device %}
+            <div class="seperator"></div>
+            <li><a href="/admin/dashboard">Commissions
+                {% if new_commission_count > 0 %}
+                    <span class="navBadge">{{ new_commission_count }}</span>
+                {% endif %}
+            </a></li>
+
+            <li><a href="/admin/tools">Tools</a></li>
+            {% if developer %}
+                <li><a href="/dev/dashboard">Developer
+                    {% if new_dev_log_count > 0 %}
+                        <span class="navBadge">{{ new_dev_log_count }}</span>
+                    {% endif %}
+                </a></li>
+            {% endif %}
+        {% endif %}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.navBar');
+    const toggle = document.querySelector('.navToggle');
+    const navLinks = document.querySelector('.navLinks');
+    const burgerBadge = document.querySelector('#burgerBadge');
+
+    if (!nav || !toggle || !navLinks) return;
+
+    // Highlight active nav link
+    navLinks.querySelectorAll('a').forEach(link => {
+      if (link.getAttribute('href') === window.location.pathname) {
+        link.classList.add('active');
+      }
+    });
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      burgerBadge.style.opacity = isOpen ? 0 : 1;
+
+    });
+
+    // Optional: close menu when a link is clicked (nice for single-page feel)
+    navLinks.addEventListener('click', (event) => {
+      if (event.target.tagName === 'A') {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+</script>

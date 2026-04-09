@@ -1,0 +1,61 @@
+/* wrapper for icon + text */
+.contactItem {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-1);
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-radius: 500px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.contactIcon {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contactIcon svg {
+  width: 55%;
+  height: 55%;
+  color: var(--text-2);
+  transition: color 0.2s ease;
+}
+
+.contactIcon img {
+  width: 55%;
+  height: 55%;
+  transition: color 0.2s ease;
+}
+
+.contactText {
+  display: inline-block;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+  color: var(--text-1);
+  padding-right: 15px;
+}
+
+/* hover effects */
+.contactItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.contactItem:hover .contactText{
+  color: var(--accent);
+}
+
+.contactItem:hover svg{
+  color: var(--accent);
+}
+
+/* tap behaviour on mobile */
+.contactItem:active {
+  transform: scale(0.94);
+}

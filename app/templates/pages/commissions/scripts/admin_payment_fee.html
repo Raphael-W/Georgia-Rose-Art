@@ -1,0 +1,79 @@
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const allPriceInputs = document.getElementsByClassName("priceInput");
+    const paymentStatus = document.querySelector(".payment-status");
+
+    function isCommissionPaidFor() {
+      const price = parseFloat(document.getElementById("price").value);
+      const shipping_cost = parseFloat(document.getElementById("shipping_cost").value);
+      const total_price = price + shipping_cost;
+
+      let paid_with_stripe = 0;
+      {% if data and data.stripe_payments %}
+          {% for payment in data.stripe_payments %}
+            paid_with_stripe = paid_with_stripe + {{ "%.2f"|format((payment.amount + payment.shipping_cost) / 100) }}
+          {% endfor %}
+      {% endif %}
+
+      const other_paid = parseFloat(document.getElementById("other_paid").value);
+      const total_paid = paid_with_stripe + other_paid;
+
+      return total_paid >= total_price;
+    }
+
+    function setPaymentStatus(isPaid) {
+      paymentStatus.classList.remove("settled");
+      paymentStatus.classList.remove("pending");
+
+      if (isPaid) {
+        paymentStatus.innerText = "Payment Settled";
+        paymentStatus.classList.add("settled");
+      }
+      else {
+        paymentStatus.innerText = "Payment Pending";
+        paymentStatus.classList.add("pending");
+      }
+    }
+
+    // Focus / blur handlers
+    Array.from(allPriceInputs).forEach(input => {
+        input.addEventListener('focus', () => {
+            input.parentElement.querySelector('p')?.classList.add('fakeHover');
+            if (!input.classList.contains('readonly') && input.value === "0.00") {
+                input.value = "";
+            }
+        });
+
+        input.addEventListener('blur', () => {
+            input.parentElement.querySelector('p')?.classList.remove('fakeHover');
+            if (!input.value) {
+                input.value = "0.00";
+                return;
+            }
+
+            const num = Number(input.value);
+            if (Number.isNaN(num)) return;
+
+            input.value = num.toFixed(2);
+        });
+
+        // Input sanitisation
+        input.addEventListener("change", () => {
+            let price = input.value;
+
+            price = price.replace(/[^0-9.]/g, "");
+
+            const match = price.match(/^(\d+)(\.\d{0,2})?/);
+            price = match ? match[0] : "";
+
+            const parts = price.split(".");
+            if (parts.length > 2) {
+                price = parts[0] + "." + parts.slice(1).join("");
+            }
+
+            input.value = price;
+            setPaymentStatus(isCommissionPaidFor());
+        });
+    });
+});
+</script>

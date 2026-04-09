@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}Paw-traits by Georgia Rose Art{% endblock %}
+{% block description %}A paw‑trait is a pencil portrait of your pet. It's a great gift for a loved one and a way to display your appreciation for them.{% endblock %}
+{% block og_url %}https://georgiarose.art/{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ static_url('css/gallery.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Georgia Rose Art</p>
+    <h1 class="hero-headline">
+      The portrait<br>
+      <em>you'll treasure</em>
+    </h1>
+    <p class="hero-sub">Hand-drawn in pencil, crafted with care. A paw‑trait is a timeless keepsake of your beloved companion.</p>
+    <a class="filled hero-cta" href="/request" role="button">Commission a Paw&#8209;trait</a>
+    <button class="hero-scroll-hint" onclick="document.getElementById('gallerySection').scrollIntoView({behavior:'smooth'})">&#8595;&ensp;View the gallery</button>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="testimonials-wrapper">
+      <button class="testimonials-arrow tPrev" aria-label="Previous testimonials">&#8249;</button>
+      <div class="testimonials-track" id="testimonialsTrack">
+        {% for testimonial in testimonials %}
+        <article class="testimonial-card">
+          <div class="testimonial-inner">
+            <p class="testimonial-quote">"{{ testimonial.message }}"</p>
+            <cite class="testimonial-author">— {{ testimonial.first_name }} {{ testimonial.last_name[0]~'.' if testimonial.last_name }}</cite>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <button class="testimonials-arrow tNext" aria-label="Next testimonials">&#8250;</button>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <div id="gallerySection" class="gallery-intro">
+    <h2 class="gallery-intro-title">The Gallery</h2>
+    <p class="gallery-intro-sub">Every piece is a hand-drawn original — tap any to view it up close.</p>
+  </div>
+
+  <div id="gallery" role="main">
+    {% for photo in submission_photos %}
+    <div class="artwork loading" id="{{ photo.id }}">
+      <figure class="art-frame" style="--w: {{ photo.width }}; --h: {{ photo.height }};">
+        <div class="art-canvas">
+          <a href="/image/{{ photo.id }}?mode=pretty" aria-label="{{ photo.title }}, click to view">
+            <img
+              src="/image/{{ photo.id }}?mode=reduced"
+              srcset="
+                /image/{{ photo.id }}?mode=thumb 400w,
+                /image/{{ photo.id }}?mode=small 800w,
+                /image/{{ photo.id }}?mode=reduced 1200w
+              "
+              sizes="(max-width: 600px) 90vw, 280px"
+              loading="lazy"
+              decoding="async"
+              alt="Paw-trait drawing, click to view"
+            >
+          </a>
+        </div>
+      </figure>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- BOTTOM CTA -->
+  <div class="bottom-cta">
+    <p class="bottom-cta-title">Ready to commission your own?</p>
+    <a class="filled hero-cta" href="/request" role="button">Get started</a>
+  </div>
+
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    (function () {
+      var track = document.getElementById('testimonialsTrack');
+      var prev  = document.querySelector('.tPrev');
+      var next  = document.querySelector('.tNext');
+      var targetScroll = 0;
+
+      function update() {
+        prev.classList.toggle('t-hidden', track.scrollLeft <= 1);
+        next.classList.toggle('t-hidden', track.scrollLeft >= track.scrollWidth - track.clientWidth - 1);
+      }
+
+      prev.addEventListener('click', function () {
+        targetScroll = Math.max(0, targetScroll - track.clientWidth);
+        track.scrollTo({ left: targetScroll, behavior: 'smooth' });
+      });
+      next.addEventListener('click', function () {
+        targetScroll = Math.min(track.scrollWidth - track.clientWidth, targetScroll + track.clientWidth);
+        track.scrollTo({ left: targetScroll, behavior: 'smooth' });
+      });
+
+      track.addEventListener('scrollend', function () {
+        targetScroll = track.scrollLeft;
+      }, { passive: true });
+
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="{{ static_url('js/freewall.js') }}"></script>
+  <script defer src="{{ static_url('js/galleryLoader.js') }}"></script>
+{% endblock %}

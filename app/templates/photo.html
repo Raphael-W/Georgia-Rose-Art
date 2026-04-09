@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="description" content="{{ photo.title }}">
+  <title>{{ photo.title }}</title>
+
+  <link rel="stylesheet" href="{{ static_url('css/style.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/commission.css') }}">
+  <link rel="stylesheet" href="{{ static_url('css/photo.css') }}">
+
+  {% include 'partials/favicon.html' %}
+
+</head>
+<body>
+<div class="background">
+  <div class="page">
+      <header class="pageHeader" style="margin-bottom: 0; padding-bottom: 2vw; margin-top: 3vw; display: flex; gap: 20px; align-items: center">
+          <a class="link backLink closeIcon" href="{{ back_link }}" style="flex-shrink: 0;" aria-label="Close">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+          </a>
+          <h1 id="title" class="smartHeader" style="flex: 1; margin-bottom: 0;">{{ photo.title }}</h1>
+          <a style="flex-shrink: 0; width: 50px;"></a>
+
+      </header>
+        <div class="autoSize" style="position: relative;">
+            {% if (all_photos | length) > 1 %}
+              <button class="nav-arrow nav-arrow-left" id="before-arrow" onclick="before_photo()" aria-label="Previous photo">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+            {% endif %}
+
+            <div id="photo-loader"></div>
+            <img id="photo" src="{{ '/admin' if not public }}/image/{{ photo.id }}" class="pretty"/>
+            <div id="chosenPill" class="chosenReferencePill" style="visibility: {{ 'visible' if photo.selected else 'hidden' }}">Chosen Reference</div>
+
+            {% if (all_photos | length) > 1 %}
+              <button class="nav-arrow nav-arrow-right" onclick="next_photo()" aria-label="Next photo">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            {% endif %}
+            {% if not public %}
+                <p id="photo-count" class="countPill"></p>
+            {% endif %}
+        </div>
+
+        <div class="center bottomAction">
+            {% if not public %}
+              <a id="download" onclick="setDownload(this)" class="hollow" style="min-width: 200px;">Download Photo</a>
+            {% else %}
+              <a id="toggle-reference" onclick="toggleReference()" class="hollow {{ 'disabled' if not photo.reference }}" style="margin: 0; min-width: 200px;">View Reference</a>
+              {% if verified_device %}
+                  <a id="adminActionViewCommission" href="/admin/commission/view/{{ photo.commission_id }}" class="filled adminButton" aria-label="Open commission">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                          <polyline points="14 2 14 8 20 8"/>
+                          <line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+                      </svg>
+                  </a>
+
+                  <a id="adminActionDownload" onclick="setDownload(this)" class="filled adminButton" aria-label="Download">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                          <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                      </svg>
+                  </a>
+              {% endif %}
+            {% endif %}
+        </div>
+
+</div>
+</div>
+</body>
+<script>
+    const all_photos = {{ all_photos | tojson }};
+    let photo_index = all_photos.findIndex(photo => photo.id === "{{ photo.id }}");
+
+    let view_reference = false;
+
+    const photo = document.getElementById('photo');
+    const loader = document.getElementById('photo-loader');
+    const title = document.getElementById('title');
+    const chosenPill = document.getElementById('chosenPill');
+    const toggleReferenceButton = document.getElementById('toggle-reference');
+
+    {% if public and verified_device %}
+        const adminActionViewCommission = document.getElementById('adminActionViewCommission')
+        const adminActionDownload = document.getElementById('adminActionDownload')
+    {% endif %}
+
+    title.innerText = all_photos[photo_index].title;
+    document.title = all_photos[photo_index].title;
+
+    if (!photo.complete) {
+        photo.style.display = 'none';
+        loader.style.display = 'block';
+        photo.addEventListener('load', function() {
+            loader.style.display = 'none';
+            photo.style.display = 'block';
+        }, { once: true });
+    }
+
+    {% if not public %}
+        const photo_count = document.getElementById('photo-count');
+        photo_count.innerText = `${photo_index + 1} / ${all_photos.length}`
+    {% endif %}
+
+    {% if verified_device %}
+      function setDownload(link) {
+        const photo_id = photo.src.split('/image/')[1]
+        link.href = `/admin/image/${photo_id}?mode=original`
+        link.download = all_photos[photo_index].title + (view_reference ? " - Reference" : "") + ".jpg"
+      }
+    {% endif %}
+
+    function get_photo_url(id) {
+      return `{{ '/admin' if not public }}/image/${id}`
+    }
+
+    function preload_photo(id) {
+      if (id) {
+        const imgNext = new Image();
+        imgNext.src = get_photo_url(id);
+      }
+    }
+
+    function load_neighbour_photos() {
+      preload_photo(all_photos[(photo_index + 1) % all_photos.length].id)
+      preload_photo(all_photos[(photo_index + 1) % all_photos.length].reference)
+
+      preload_photo(all_photos[(photo_index + all_photos.length - 1) % all_photos.length].id)
+      preload_photo(all_photos[(photo_index + all_photos.length - 1) % all_photos.length].reference)
+    }
+
+    function load_new_photo() {
+        const newPhoto = all_photos[photo_index]
+        document.title = newPhoto.title;
+        photo.style.opacity = '0';
+        photo.style.display = 'none';
+        loader.style.display = 'block';
+        photo.onload = function() {
+            loader.style.display = 'none';
+            photo.style.display = 'block';
+            photo.style.opacity = '1';
+        };
+        if (newPhoto.selected) {
+          chosenPill.style.visibility = 'visible';
+        }
+        else {
+          chosenPill.style.visibility = 'hidden';
+        }
+        if (toggleReferenceButton) {
+          if (newPhoto.reference) toggleReferenceButton.classList.remove('disabled');
+            else toggleReferenceButton.classList.add('disabled');
+        }
+        photo.src = get_photo_url(newPhoto.id);
+        title.innerText = newPhoto.title;
+        {% if not public %}
+            photo_count.innerText = `${photo_index + 1} / ${all_photos.length}`
+        {% endif %}
+
+        {% if public and verified_device %}
+            adminActionViewCommission.href = `/admin/commission/view/${newPhoto.commission_id}`
+            adminActionDownload.href = `/admin/image/${newPhoto.id}?mode=original`
+            adminActionDownload.download = `${newPhoto.title}.jpg`
+        {% endif %}
+
+        history.replaceState(null, "", `{{ "/admin" if not public }}/image/${newPhoto.id}?mode=pretty`);
+        view_reference = false;
+        load_neighbour_photos()
+    }
+
+    function next_photo() {
+        photo_index = (photo_index + 1) % all_photos.length;
+        load_new_photo()
+    }
+
+    function before_photo() {
+        photo_index = (photo_index + all_photos.length - 1) % all_photos.length
+        load_new_photo()
+    }
+
+    function toggleReference() {
+      if (view_reference) {
+        photo.src = `/image/${all_photos[photo_index].id}`;
+        view_reference = !view_reference;
+        toggleReferenceButton.innerText = "View Reference"
+      }
+      else {
+        const reference_id = all_photos[photo_index].reference
+        if (reference_id) {
+          photo.src = `/image/${reference_id}`;
+          view_reference = !view_reference;
+          toggleReferenceButton.innerText = "View Drawing"
+        }
+      }
+    }
+
+    load_neighbour_photos();
+
+    {% if (all_photos | length) > 1 %}
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft')  before_photo();
+        if (e.key === 'ArrowRight') next_photo();
+    });
+    {% endif %}
+
+</script>
+<script src="{{ static_url("js/backLinkManager.js") }}"></script>
+</html>

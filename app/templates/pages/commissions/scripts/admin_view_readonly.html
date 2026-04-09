@@ -1,0 +1,43 @@
+{% if submission_photo %}
+  <script>
+  let hideSubmissionButton = document.getElementById('hide_submission');
+  hideSubmissionButton.addEventListener("click", event => {
+  fetch("/api/commission/toggle-hide/{{data.id}}", {
+        method: "POST",
+        headers:{'X-CSRFToken': "{{ csrf_token() }}"},
+        credentials:'same-origin'
+  })
+  .then(res => {
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
+  return res.json();   // 👈 return the Promise
+})
+.then(data => {
+      if (data.hidden) {
+        hideSubmissionButton.textContent = "Show on home page";
+      }
+      else {
+        hideSubmissionButton.textContent = "Hide on home page";
+      }
+    })
+  .catch(err => {
+    console.error("Error:", err);
+  });
+});
+  </script>
+  {% endif %}
+
+  <script>
+  function autoResizeTextarea(el) {
+    el.style.height = "auto";
+    el.style.height = el.scrollHeight + "px";
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("textarea").forEach(t => {
+      autoResizeTextarea(t);
+      t.addEventListener("input", () => autoResizeTextarea(t));
+    });
+  });
+  </script>

@@ -1,0 +1,28 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "file_name": {
+                "type": "string",
+                "minLength": 1
+            },
+            "content_type": {
+                "type": "string",
+                "enum": ["image/jpeg", "image/png", "image/webp", "image/bmp", "image/tiff", "image/heif", "image/heic", "image/avif"]
+            },
+            "path":
+            {
+                "type": "string",
+                "minLength": 1
+            },
+            "size":
+            {
+                "type": "number"
+            }
+        },
+
+        "required": ["filename", "content_type", "path", "size"]
+    }
+}

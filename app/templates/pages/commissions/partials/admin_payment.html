@@ -1,0 +1,86 @@
+<section class="formCard">
+    <h1>Payment</h1>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+        <div style="flex: 1 1 300px;">
+            <label for="{{ 'price' if not readonly }}">Price</label>
+            <div style="display: flex;">
+              <p class="fakeInput prefix">£</p>
+              <input class="priceInput{{ ' readonly' if readonly }}" type="text" inputmode="decimal" autocomplete="off" id="price" name="price" {{ 'readonly' if readonly }} value="{{ "%.2f"|format(data.price / 100) if data else "%.2f"|format(default_commission_price / 100) }}"/>
+            </div>
+        </div>
+       <div style="flex: 1 1 300px;">
+            <label for="{{ 'shipping_cost' if not readonly }}">Shipping Cost</label>
+            <div style="display: flex;">
+              <p class="fakeInput prefix">£</p>
+              <input class="priceInput{{ ' readonly' if readonly }}" type="text" inputmode="decimal" autocomplete="off" id="shipping_cost" name="shipping_cost" {{ 'readonly' if readonly }} value="{{ "%.2f"|format(data.shipping_cost / 100) if data else "%.2f"|format(default_shipping / 100) }}"/>
+            </div>
+        </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+        <div style="flex: 1 1 300px;">
+            <label for="{{ 'other_paid' if not readonly }}">Payment Received (e.g. cash)</label>
+            <div style="display: flex;">
+              <p class="fakeInput prefix">£</p>
+              <input class="priceInput{{ ' readonly' if readonly }}" type="text" inputmode="decimal" autocomplete="off" id="other_paid" name="other_paid" {{ 'readonly' if readonly }} value="{{ "%.2f"|format(data.other_paid / 100) if (data and data.other_paid) else "%.2f"|format(0) }}"/>
+            </div>
+        </div>
+       <div style="flex: 1 1 300px;">
+            <label for="{{ 'payment_note' if not readonly }}">Payment note</label>
+            <input class="{{ ' readonly' if readonly }}" type="text" id="payment_note" name="payment_note" placeholder="E.g. Paid with cash" style="line-height: 2rem;" value="{{ data.payment_note if (data and data.payment_note) }}"/>
+        </div>
+    </div>
+    {% if data and readonly and not data.paid_for %}
+        <label>Payment link</label>
+    <div class="copyInput paymentLink">
+      <input class="readonly" type="text" readonly value="{{ payment_url }}"/>
+      <a class="inside-button" id="copyButton">
+          <img src="/static/icons/copy.svg">
+      </a>
+    </div>
+    {% endif %}
+
+    {% if data and data.paid_for %}
+        <p class="payment-status settled">Payment Settled</p>
+    {% elif data and not data.paid_for %}
+        <p class="payment-status pending">Payment Pending</p>
+    {% endif %}
+
+    {% if data %}
+        {% for payment in data.stripe_payments %}
+          <div class="payment-card">
+            <div class="payment-card-header">
+              <div>
+                <p class="payment-card-label">Stripe Payment</p>
+                <code class="payment-card-id">{{ payment.payment_intent }}</code>
+              </div>
+              <div class="payment-card-amount">£{{ "%.2f"|format((payment.amount + payment.shipping_cost) / 100) }}</div>
+            </div>
+            <div class="payment-card-body">
+              <div class="payment-card-field">
+                <span class="payment-card-field-label">Payer</span>
+                <span class="payment-card-field-value">{{ payment.full_name }}</span>
+              </div>
+              <div class="payment-card-field">
+                <span class="payment-card-field-label">Email</span>
+                <span class="payment-card-field-value">{{ payment.email }}</span>
+              </div>
+              <div class="payment-card-field">
+                <span class="payment-card-field-label">Paid at</span>
+                <span class="payment-card-field-value">{{ payment.time }}</span>
+              </div>
+              <div class="payment-card-field payment-card-field--address">
+                <span class="payment-card-field-label">Ship to</span>
+                <address class="payment-card-address">
+                  {{ payment.address.line1 }}<br>
+                  {% if payment.address.line2 %}{{ payment.address.line2 }}<br>{% endif %}
+                  {{ payment.address.city }}<br>
+                  {{ payment.address.postal_code }}<br>
+                  {{ 'United Kingdom' if payment.address.country == "GB" else payment.address.country }}
+                </address>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+    {% endif %}
+
+</section>

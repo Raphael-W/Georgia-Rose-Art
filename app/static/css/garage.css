@@ -1,0 +1,68 @@
+.selectControl {
+  position: relative;
+  display: block;
+}
+
+.selectControl select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 44px 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+  font: inherit;
+  line-height: 1.2;
+  transition: box-shadow .15s ease, border-color .15s ease, background .15s ease, transform .02s ease;
+}
+
+/* Hover / focus to mirror inputs + button accent */
+.selectControl select:hover {
+  background: #fff;
+  border-color: #e0e0e0;
+}
+
+.selectControl select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(216,152,3,.15);
+  background: #fff;
+  outline: none;
+}
+
+/* Disabled / invalid cues */
+.selectControl select:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.selectControl select:invalid {
+  color: var(--text-2); /* placeholder option style */
+}
+
+/* Custom arrow */
+.selectControl::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateY(-50%) rotate(45deg);
+  border-right: 2px solid #888;
+  border-bottom: 2px solid #888;
+  pointer-events: none;
+  opacity: .9;
+  transition: border-color .15s ease, opacity .15s ease;
+}
+
+/* Accent arrow on focus */
+.selectControl:has(select:focus)::after {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.selectControl select:active {
+  transform: translateY(0px) scale(0.999);
+}

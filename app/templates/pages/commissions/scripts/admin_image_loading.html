@@ -1,0 +1,32 @@
+  <script>
+      function onImageReady(img, successCallback, errorCallback) {
+      // Already finished loading (success OR error)
+      if (img.complete) {
+        if (img.naturalWidth > 0) {
+          successCallback();
+        } else {
+          errorCallback();
+        }
+        return;
+      }
+
+      // Not finished yet — wait for events
+      img.addEventListener("load", successCallback, { once: true });
+      img.addEventListener("error", errorCallback, { once: true });
+    }
+
+  function success(div) {
+    const img = div.querySelector("img");
+    img.classList.add("loaded");
+    div.classList.remove("loading");
+  }
+
+  function failure(div) {
+    div.classList.remove("loading");
+  }
+
+  const submissionPhotoEl = document.getElementById("submission_photo")
+  const submissionImage = submissionPhotoEl.querySelector("img");
+  onImageReady(submissionImage, () => success(submissionPhotoEl), () => failure(submissionPhotoEl));
+
+  </script>

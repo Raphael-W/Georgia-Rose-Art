@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <style>
+    :root {
+      color-scheme: light;
+      supported-color-schemes: light;
+    }
+  </style>
+</head>
+
+<body style="margin:0; padding:0; background-color:#F3F3F3; font-family:Arial, sans-serif;">
+
+  <!-- Outer background wrapper -->
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F3F3F3"
+         style="background-color:#F3F3F3; padding:40px 0;">
+    <tr>
+      <td align="center">
+
+        <!-- Main card -->
+        <table width="600" cellpadding="0" cellspacing="0" border="0"
+               style="max-width:600px; background-color:#FFFFFF; border-radius:12px; overflow:hidden;">
+
+          <!-- Header / Title -->
+          <tr>
+            <td style="padding:30px 30px 20px 30px; text-align:center; background-color:#FFFFFF;">
+              <h1 style="margin:0; font-size:26px; line-height:1.3; color:#222222; font-weight:700;">
+                  Subject: {{ subject }}
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Sender email line -->
+          <tr>
+            <td style="padding:0 30px 20px 30px; text-align:center; background-color:#FFFFFF;">
+                <p style="margin:0; font-size:16px; color:#555555; line-height:1.5;">
+                  <strong>Name:</strong> {{ full_name }}
+              </p>
+              <p style="margin:0; font-size:16px; color:#555555; line-height:1.5;">
+                  <strong>Email:</strong> <a style="color: #d89803" href="mailto:{{ email }}?subject=Re: {{ subject}}">{{ email }}</a>
+                <br>(Click on the email to reply)
+              </p>
+            </td>
+          </tr>
+
+          <!-- Message block -->
+            <tr>
+              <td style="padding:25px 30px 40px 30px; background-color:#FAFAFA; border-top:1px solid #E6E6E6;">
+                <p style="margin:0; font-size:18px; color:#333333; line-height:1.6; white-space:pre-line;">
+                  {{ message }}
+                </p>
+              </td>
+            </tr>
+
+          <!-- Footer spacing -->
+          <tr>
+            <td style="height:20px; background-color:#FFFFFF;">&nbsp;</td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
